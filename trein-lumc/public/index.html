@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#003082">
+  <title>Trein naar LUMC</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-text">
+      <h1>Trein naar LUMC</h1>
+      <p id="route" class="route">Alkmaar → Leiden Centraal</p>
+    </div>
+    <button id="openSettings" class="icon-btn" type="button" aria-label="Instellingen">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
+    </button>
+  </header>
+
+  <main>
+    <div class="daterow">
+      <label for="date" class="sr-only">Datum</label>
+      <input id="date" type="date">
+      <button id="today" type="button" class="chip-btn" title="Eerstvolgende ochtend">Vandaag</button>
+      <span id="target" class="target"></span>
+    </div>
+
+    <div id="banners" aria-live="polite"></div>
+
+    <section id="main" class="card main-card" aria-live="polite" aria-busy="true">
+      <p class="eyebrow">Neem deze trein</p>
+      <div class="skeleton">Reisadviezen laden…</div>
+    </section>
+
+    <section class="list-section">
+      <h2 id="windowTitle">Opties 08:00–08:30</h2>
+      <ol id="options" class="options"></ol>
+    </section>
+
+    <footer class="statusbar">
+      <span id="updated">Nog niet bijgewerkt</span>
+      <button id="refresh" type="button" class="chip-btn">Vernieuwen</button>
+    </footer>
+
+    <p class="legend">
+      <span><span class="dot green"></span>ruim op tijd</span>
+      <span><span class="dot orange"></span>minder dan 5 min marge</span>
+      <span><span class="dot red"></span>niet haalbaar</span>
+      <span><span class="dot late"></span>na doeltijd</span>
+    </p>
+  </main>
+
+  <dialog id="settings" aria-labelledby="settingsTitle">
+    <form id="settingsForm" method="dialog">
+      <h2 id="settingsTitle">Instellingen</h2>
+
+      <fieldset>
+        <legend>Thuis</legend>
+        <div class="row2">
+          <label>Postcode<input name="postcode" autocomplete="postal-code" placeholder="1814 DR"></label>
+          <label>Huisnummer<input name="huisnummer" inputmode="text" placeholder="bijv. 12"></label>
+        </div>
+        <label>Van huis naar station (min)<input name="homeToStationMin" type="number" min="0" max="120" inputmode="numeric">
+          <small>Wordt afgetrokken van de vertrektijd voor de aftelklok. 0 = aftellen tot vertrek van de trein.</small></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Stations</legend>
+        <label>Vertrekstation<input name="fromStation" list="stationList" autocomplete="off" placeholder="Alkmaar (AMR)"></label>
+        <label>Eindstation<input name="toStation" list="stationList" autocomplete="off" placeholder="Leiden Centraal (LEDN)"></label>
+        <datalist id="stationList"></datalist>
+      </fieldset>
+
+      <fieldset>
+        <legend>Aankomst</legend>
+        <div class="row2">
+          <label>Doelaankomst LUMC<input name="targetTime" type="time" required></label>
+          <label>Veiligheidsmarge (min)<input name="marginMin" type="number" min="0" max="60" inputmode="numeric"></label>
+        </div>
+        <label>Station → LUMC (min)<input name="lastLegMin" type="number" min="0" max="120" inputmode="numeric">
+          <small>Lopen of bus van het station naar Albinusdreef 2.</small></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>NS API</legend>
+        <label>API-sleutel<input name="apiKey" type="password" autocomplete="off" placeholder="Alleen nodig als de server geen sleutel heeft"></label>
+        <small id="keyHint"></small>
+        <label class="check"><input name="demo" type="checkbox"> Demomodus (fictieve treinen)</label>
+      </fieldset>
+
+      <p id="settingsError" class="form-error" role="alert"></p>
+      <div class="actions">
+        <button type="button" id="resetSettings" class="link-btn">Standaard herstellen</button>
+        <span class="spacer"></span>
+        <button type="button" id="cancelSettings" class="btn secondary">Annuleren</button>
+        <button type="submit" class="btn primary">Opslaan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
