@@ -278,7 +278,7 @@ Op basis van de vergelijking met een ziekenhuisformulier zijn toegevoegd: bij Ve
 
 ## Checklist voor vertrek
 
-De checklist bevat 24 punten in één lijst zonder groepskopjes: de 17 punten van het ziekenhuisformulier (tube, maagsonde, beademing, circulatie, monitor, pompen, lijnen, extra medicatie, fixatie, tas, telefoon, overdracht en foto's, bloed van moeder, unit gebeld, ouders, informatiekaart, telefoonnummer) gevolgd door 7 bewaarde punten (gasvoorraad, temperatuur en glucose, voeding, beide brieven, route ouders, neuro-ontwikkeling). Drie standen per punt: nog niet, gedaan, n.v.t. De checklist komt niet in verslag, pdf of brief. Punten uit oudere concepten die niet meer bestaan (fixatie, ouders, beeldvorming, monitoring) vervallen; nieuwe punten staan op "nog niet".
+De checklist bevat 13 punten in één lijst zonder groepskopjes: tube gefixeerd, beademingsapparaat getest, extra medicatie, overplaatsingsbrieven (één punt), bloed van moeder, ontvangende unit gebeld, informatiekaart, telefoonnummer ouders, gasvoorraad, temperatuur en glucose, voeding, route aan ouders en neuro-developmental voorzorgsmaatregelen. Drie standen per punt: nog niet, gedaan, n.v.t. De checklist komt niet in verslag, pdf of brief. Punten uit oudere concepten die niet meer bestaan vervallen; nieuwe punten staan op "nog niet".
 
 ## Tijdstippen
 

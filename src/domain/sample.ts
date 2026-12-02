@@ -147,7 +147,7 @@ export function sampleTransport(timeZone = DEFAULT_TIME_ZONE): Transport {
       },
     ],
     parentsAndFamily: 'Ouders aanwezig, geïnformeerd over overplaatsing. Vader reist mee met eigen vervoer.',
-    checklist: { ...Object.fromEntries(CHECKLIST_KEYS.map((k) => [k, 'gedaan'])), bloedMoeder: 'nvt', voeding: 'nvt', overdrachtFotos: 'nog_niet' } as Transport['checklist'],
+    checklist: { ...Object.fromEntries(CHECKLIST_KEYS.map((k) => [k, 'gedaan'])), bloedMoeder: 'nvt', voeding: 'nvt', brieven: 'nog_niet' } as Transport['checklist'],
     motherPhone: '06 0000 0001',
     partnerPhone: '06 0000 0002',
     closure: {
