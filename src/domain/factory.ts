@@ -78,7 +78,7 @@ export function newTransport(timeZone = DEFAULT_TIME_ZONE, now = Date.now()): Tr
       cordVenous: { ph: null, be: null, lactate: null },
       vitaminK: '',
     },
-    referralCondition: { notes: emptyAbcd(), advice: '', thompson: { at: null, scores: emptyThompson() }, asphyxia: { criteria: [] }, decision: { dutyNeonatologist: '', dutyResident: '', outcome: '', note: '', discuss: false, placenta: false, xrayBurn: false, maternalCrossmatch: false, adviceUnderstood: '' } },
+    referralCondition: { notes: emptyAbcd(), advice: '', thompson: { at: null, scores: emptyThompson() }, asphyxia: { criteria: [] }, decision: { dutyNeonatologist: '', dutyResident: '', outcome: '', note: '', adviceUnderstood: '' } },
     dispatch: { ambulanceCalledAt: null, departedWithAmbulanceAt: null, teamDoctor: '', nurse1: '', nurse2: '' },
     teamAssessment: { arrivedAt: null, notes: emptyAbcd(), workingDiagnosis: '', stabilisationPlan: '', lastFeedAt: null },
     measurements: [],

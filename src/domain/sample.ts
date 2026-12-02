@@ -59,7 +59,7 @@ export function sampleTransport(timeZone = DEFAULT_TIME_ZONE): Transport {
       advice: 'CPAP ophogen, bloedgas herhalen.',
       thompson: { at: null, scores: emptyThompson() },
       asphyxia: { criteria: [] },
-      decision: { dutyNeonatologist: '', dutyResident: '', outcome: '', note: '', discuss: false, placenta: false, xrayBurn: false, maternalCrossmatch: false, adviceUnderstood: '' },
+      decision: { dutyNeonatologist: '', dutyResident: '', outcome: '', note: '', adviceUnderstood: '' },
     },
     dispatch: { ambulanceCalledAt: at('2026-10-09T22:20'), departedWithAmbulanceAt: at('2026-10-09T22:35'), teamDoctor: '', nurse1: '', nurse2: '' },
     teamAssessment: {

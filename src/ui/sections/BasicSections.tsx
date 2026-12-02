@@ -340,14 +340,6 @@ export function ReferralInfoSection(props: SectionProps) {
       />
       <h3 className="subsection-title">Advies</h3>
       <TextArea label="Advies bij verwijzing" value={rc.advice} onChange={(v) => update((x) => ({ ...x, referralCondition: { ...x.referralCondition, advice: v } }))} />
-      <div className="decision-checks">
-        {([['discuss', 'Bespreken'], ['placenta', 'Placenta meenemen voor PA'], ['xrayBurn', 'Röntgenfoto’s branden'], ['maternalCrossmatch', 'Kruisbloed van moeder']] as const).map(([k, label]) => (
-          <label key={k} className="check-setting">
-            <input type="checkbox" checked={d[k]} onChange={(e) => setDecision({ [k]: e.target.checked })} />
-            <span>{label}</span>
-          </label>
-        ))}
-      </div>
       <Segmented legend="Heeft de verwijzer de aanbevelingen begrepen?" value={d.adviceUnderstood} onChange={(v) => setDecision({ adviceUnderstood: v })} options={YES_NO_UNKNOWN_OPTIONS} />
       <h3 className="subsection-title">Besluit</h3>
       <Segmented legend="Besluit tot transport" value={d.outcome} onChange={(v) => setDecision({ outcome: v })} options={DECISION_OPTIONS} />

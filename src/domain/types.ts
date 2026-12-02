@@ -102,10 +102,6 @@ export interface Decision {
   outcome: TransportDecision;
   /** Toelichting: reden van geen transport, of het andere centrum. */
   note: string;
-  discuss: boolean;
-  placenta: boolean;
-  xrayBurn: boolean;
-  maternalCrossmatch: boolean;
   adviceUnderstood: YesNoUnknown;
 }
 

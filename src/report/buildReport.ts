@@ -200,8 +200,7 @@ export function buildReport(t: Transport, timeZone: string = DEFAULT_TIME_ZONE, 
     const advice = new RowBuilder();
     advice.para('Advies bij verwijzing', t.referralCondition.advice);
     const dec = t.referralCondition.decision;
-    const todo = [dec.discuss && 'Bespreken', dec.placenta && 'Placenta meenemen voor PA', dec.xrayBurn && 'Röntgenfoto’s branden', dec.maternalCrossmatch && 'Kruisbloed van moeder'].filter(Boolean).join(', ');
-    advice.kv('Afspraken', todo).kv('Aanbevelingen begrepen door verwijzer', optionLabel(YES_NO_UNKNOWN_OPTIONS, dec.adviceUnderstood));
+    advice.kv('Aanbevelingen begrepen door verwijzer', optionLabel(YES_NO_UNKNOWN_OPTIONS, dec.adviceUnderstood));
     const decision = new RowBuilder();
     decision.kv('DD neonatoloog/fellow', dec.dutyNeonatologist).kv('DD arts-assistent/PA', dec.dutyResident).kv('Besluit tot transport', optionLabel(DECISION_OPTIONS, dec.outcome)).para(dec.outcome === 'geen_transport' ? 'Geen transport omdat' : dec.outcome === 'ander_centrum' ? 'Transport naar centrum' : undefined, dec.note);
     sections.push({

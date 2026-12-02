@@ -274,7 +274,7 @@ In *Toestand bij verwijzing* en in *Stabilisatie* staat één tekstvak met de ne
 
 ## Aanmelding en besluit
 
-Op basis van de vergelijking met een ziekenhuisformulier zijn toegevoegd: *Urgentie* (hoog/laag) bij Herkomst en bestemming; bij Verwijzing *DD neonatoloog/fellow* en *DD arts-assistent/PA*, vier afspraakvinkjes (bespreken, placenta meenemen voor PA, röntgenfoto's branden, kruisbloed van moeder), *Heeft de verwijzer de aanbevelingen begrepen?* en *Besluit tot transport* (transport, geen transport met reden, naar ander centrum, geweigerd wegens bedden); bij Dispatch het transportteam (arts/PA, verpleegkundige 1 en 2). Alles staat ook in het verslag. Medicatie en Infusen staan samen in één sectie met twee onderdelen. Het tabblad Beleid in het meetmoment is vervallen; bestaande beleidsaanpassingen blijven in verslag en pdf staan. Bewust niet overgenomen: lab/röntgen voor transport, handelingen voor transport, reanimatieblok.
+Op basis van de vergelijking met een ziekenhuisformulier zijn toegevoegd: *Urgentie* (hoog/laag) bij Herkomst en bestemming; bij Verwijzing *DD neonatoloog/fellow* en *DD arts-assistent/PA*, *Heeft de verwijzer de aanbevelingen begrepen?* en *Besluit tot transport* (transport, geen transport met reden, naar ander centrum, geweigerd wegens bedden); bij Dispatch het transportteam (arts/PA, verpleegkundige 1 en 2). Alles staat ook in het verslag. Medicatie en Infusen staan samen in één sectie met twee onderdelen. Het tabblad Beleid in het meetmoment is vervallen; bestaande beleidsaanpassingen blijven in verslag en pdf staan. Bewust niet overgenomen: afspraakvinkjes, lab/röntgen voor transport, handelingen voor transport, reanimatieblok.
 
 ## Checklist voor vertrek
 

@@ -257,7 +257,7 @@ async function basisLayout(page) {
   check('ABCD: ingevulde tekst blijft na heropenen staan en de letters blijven erin', (await page.locator('#s3 .abcd textarea').inputValue()).includes('A Airway: vrij, geen stridor') && (await page.locator('#s5 .abcd textarea').inputValue()).includes('I Infection:'));
   await page.locator('#s2').getByRole('radio', { name: 'Hoog', exact: true }).check();
   check('Urgentie (hoog/laag) bij Herkomst en bestemming', await page.locator('#s2').getByRole('radio', { name: 'Hoog', exact: true }).isChecked());
-  check('Verwijzing: DD-artsen, vijf afspraakvinkjes en besluit met vier uitkomsten', (await page.locator('#s3').getByLabel('DD neonatoloog/fellow').count()) === 1 && (await page.locator('#s3 .decision-checks input[type=checkbox]').count()) === 4 && (await page.locator('#s3').getByRole('radio', { name: /Heeft de verwijzer/ }).count()) === 0 && (await page.locator('#s3 fieldset', { hasText: 'Besluit tot transport' }).getByRole('radio').count()) === 4);
+  check('Verwijzing: DD-artsen en besluit met vier uitkomsten', (await page.locator('#s3').getByLabel('DD neonatoloog/fellow').count()) === 1 && (await page.locator('#s3').getByRole('radio', { name: /Heeft de verwijzer/ }).count()) === 0 && (await page.locator('#s3 fieldset', { hasText: 'Besluit tot transport' }).getByRole('radio').count()) === 4);
   check('Besluit: tekstveld alleen bij geen transport of ander centrum', (await page.locator('#s3').getByLabel('Geen transport omdat…').count()) === 0);
   await page.locator('#s3').getByRole('radio', { name: 'Geen transport', exact: true }).check();
   check('Besluit "Geen transport" toont het veld "Geen transport omdat…"', (await page.locator('#s3').getByLabel('Geen transport omdat…').count()) === 1);
