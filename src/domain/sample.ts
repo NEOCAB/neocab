@@ -1,5 +1,5 @@
 import { emptyThompson } from './thompson';
-import type { Transport } from './types';
+import { CHECKLIST_KEYS, type Transport } from './types';
 import { newId, newTransport } from './factory';
 import { DEFAULT_TIME_ZONE, wallToInstant } from './time';
 
@@ -146,7 +146,7 @@ export function sampleTransport(timeZone = DEFAULT_TIME_ZONE): Transport {
       },
     ],
     parentsAndFamily: 'Ouders aanwezig, geïnformeerd over overplaatsing. Vader reist mee met eigen vervoer.',
-    checklist: { fixatie: 'gedaan', gas: 'gedaan', tempGlucose: 'gedaan', beeldvorming: 'nog_niet', ouders: 'gedaan', voeding: 'nvt', medischeBrief: 'gedaan', verpleegkundigeBrief: 'gedaan', routeOuders: 'gedaan', neuroDevelopment: 'gedaan', monitoring: 'gedaan' },
+    checklist: { ...Object.fromEntries(CHECKLIST_KEYS.map((k) => [k, 'gedaan'])), bloedMoeder: 'nvt', voeding: 'nvt', overdrachtFotos: 'nog_niet' } as Transport['checklist'],
     motherPhone: '06 0000 0001',
     partnerPhone: '06 0000 0002',
     closure: {

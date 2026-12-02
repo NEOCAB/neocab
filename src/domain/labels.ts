@@ -74,17 +74,30 @@ export const CHECKLIST_STATUS_OPTIONS: { value: ChecklistStatus; label: string }
 ];
 
 export const CHECKLIST_LABELS: Record<ChecklistKey, string> = {
-  fixatie: 'Tube, lijnen, sondes en drains gecontroleerd en gefixeerd',
+  tubeGefixeerd: 'Tube gefixeerd',
+  maagsondeInSitu: 'Maagsonde in situ',
+  beademingGetest: 'Beademingsapparaat ingesteld en getest',
+  circulatoirStabiel: 'Patiënt circulatoir stabiel',
+  monitorAlarmgrenzen: 'Monitor ingesteld, alarmgrenzen passend bij leeftijd',
+  pompenSnelheid: 'Infuuspompen lopen volgens afgesproken snelheid',
+  lijnenGefixeerd: 'Infusen en lijnen gefixeerd, kraantjes open',
+  extraMedicatie: 'Extra medicatie voor onderweg opgetrokken en stand-by',
+  patientGefixeerd: 'Patiënt gefixeerd voor transport',
+  transporttas: 'Transporttas mee',
+  telefoonIpad: 'Telefoon en iPad mee',
+  overdrachtFotos: 'Overdrachtsbrief en foto’s radiologie mee',
+  bloedMoeder: 'Bloed van moeder mee (1 EDTA en 1 stolbuis per kind)',
+  unitGebeld: 'Ontvangende unit gebeld',
+  ouderGesproken: 'Ouders gesproken',
+  informatiekaart: 'Informatiekaart aan ouders gegeven',
+  telefoonOuders: 'Telefoonnummer van ouders genoteerd',
   gas: 'Gasvoorraad gecontroleerd',
   tempGlucose: 'Temperatuur en glucose gecontroleerd',
-  beeldvorming: 'Beeldvorming beschikbaar voor ontvangend ziekenhuis',
-  ouders: 'Ouders geïnformeerd en contactgegevens beschikbaar',
   voeding: 'Voeding/moedermelk meegenomen indien van toepassing',
   medischeBrief: 'Medische overplaatsingsbrief',
   verpleegkundigeBrief: 'Verpleegkundige overplaatsingsbrief',
   routeOuders: 'Route en contactgegevens van het ontvangend ziekenhuis meegegeven aan ouders',
   neuroDevelopment: 'Neuro-ontwikkeling (houding, licht en geluidsreductie)',
-  monitoring: 'Continue monitoring (minimaal SpO₂)',
 };
 
 export const LINE_TYPE_LABELS: Record<LineType, string> = {

@@ -231,7 +231,32 @@ export interface EndotrachealTube {
 }
 
 export type ChecklistStatus = 'nog_niet' | 'gedaan' | 'nvt';
-export const CHECKLIST_KEYS = ['fixatie', 'gas', 'tempGlucose', 'beeldvorming', 'ouders', 'voeding', 'medischeBrief', 'verpleegkundigeBrief', 'routeOuders', 'neuroDevelopment', 'monitoring'] as const;
+export const CHECKLIST_KEYS = [
+  'tubeGefixeerd',
+  'maagsondeInSitu',
+  'beademingGetest',
+  'circulatoirStabiel',
+  'monitorAlarmgrenzen',
+  'pompenSnelheid',
+  'lijnenGefixeerd',
+  'extraMedicatie',
+  'patientGefixeerd',
+  'transporttas',
+  'telefoonIpad',
+  'overdrachtFotos',
+  'bloedMoeder',
+  'unitGebeld',
+  'ouderGesproken',
+  'informatiekaart',
+  'telefoonOuders',
+  'gas',
+  'tempGlucose',
+  'voeding',
+  'medischeBrief',
+  'verpleegkundigeBrief',
+  'routeOuders',
+  'neuroDevelopment',
+] as const;
 export type ChecklistKey = (typeof CHECKLIST_KEYS)[number];
 
 export interface Closure {

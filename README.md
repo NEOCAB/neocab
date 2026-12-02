@@ -272,6 +272,10 @@ Metatekst (intro, hint, eenheid) is 13 px, 400, grijs. Drie tekstkleuren: waarde
 
 In *Toestand bij verwijzing* en in *Stabilisatie* staat één tekstvak met de negen letters al ingevuld ("A Airway: ", "B Breathing: ", …). Je typt achter de letter; meerdere regels per letter mogen. Per letter wordt de tekst apart bewaard (`src/domain/abcdText.ts`), zodat verslag, pdf en brief ongewijzigd blijven. Het hypothermiepaneel (verwijzing) en *Laatste voeding* (stabilisatie) staan onder het tekstvak.
 
+## Checklist voor vertrek
+
+De checklist bevat 24 punten in één lijst zonder groepskopjes: de 17 punten van het ziekenhuisformulier (tube, maagsonde, beademing, circulatie, monitor, pompen, lijnen, extra medicatie, fixatie, tas, telefoon, overdracht en foto's, bloed van moeder, unit gebeld, ouders, informatiekaart, telefoonnummer) gevolgd door 7 bewaarde punten (gasvoorraad, temperatuur en glucose, voeding, beide brieven, route ouders, neuro-ontwikkeling). Drie standen per punt: nog niet, gedaan, n.v.t. De checklist komt niet in verslag, pdf of brief. Punten uit oudere concepten die niet meer bestaan (fixatie, ouders, beeldvorming, monitoring) vervallen; nieuwe punten staan op "nog niet".
+
 ## Tijdstippen
 
 Elk tijdstip staat op zijn logische plek in het formulier: *Verwijzing* bij Herkomst en bestemming, *Ambulance gebeld* en *Vertrek team* bij Dispatch, *Aankomst bij kind* bovenaan Stabilisatie, *Vertrek met kind* en *Aankomst* bij Transport, *Laatste voeding* bij Gastro-intestinal. Een overzicht van het verloop (paneel of balk) is geprobeerd en weer verwijderd.

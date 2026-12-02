@@ -458,11 +458,11 @@ async function basisLayout(page) {
   check('Moeder en partner naast elkaar', !!mb && !!pb && Math.abs(mb.y - pb.y) < 2 && pb.x > mb.x, JSON.stringify([mb, pb]));
   // Checklist: vakje leeg -> groen ✓ -> rood ✕ -> leeg
   const rows = page.locator('#s13 .check-row');
-  check('Checklist: 11 punten, alle vakjes leeg, geen statusknoppen', (await rows.count()) === 11 && (await page.locator('#s13 .check-box.nog_niet').count()) === 11 && (await page.locator('#s13 input[type=radio]').count()) === 0);
+  check('Checklist: 24 punten, alle vakjes leeg, geen statusknoppen, geen groepskopjes', (await rows.count()) === 24 && (await page.locator('#s13 .check-box.nog_niet').count()) === 24 && (await page.locator('#s13 h3, #s13 h4').count()) === 0 && (await page.locator('#s13 input[type=radio]').count()) === 0);
   const checkTexts = await page.locator('#s13 .check-text').allTextContents();
   check(
-    'Checklist bevat overplaatsingsbrieven, route ouders, neurodevelopment en monitoring',
-    ['Medische overplaatsingsbrief', 'Verpleegkundige overplaatsingsbrief', 'Route en contactgegevens van het ontvangend ziekenhuis meegegeven aan ouders', 'Neuro-ontwikkeling (houding, licht en geluidsreductie)', 'Continue monitoring (minimaal SpO₂)'].every((x) => checkTexts.includes(x)),
+    'Checklist bevat de overgenomen punten (tube gefixeerd t/m telefoonnummer) en de bewaarde punten (brieven, route ouders, neurodevelopment)',
+    ['Medische overplaatsingsbrief', 'Verpleegkundige overplaatsingsbrief', 'Route en contactgegevens van het ontvangend ziekenhuis meegegeven aan ouders', 'Neuro-ontwikkeling (houding, licht en geluidsreductie)', 'Tube gefixeerd', 'Maagsonde in situ', 'Bloed van moeder mee (1 EDTA en 1 stolbuis per kind)', 'Telefoonnummer van ouders genoteerd'].every((x) => checkTexts.includes(x)),
     checkTexts.join(' | '),
   );
   check('Geen toelichting bij lopende infusen', (await page.locator('#s9 .section-intro').count()) === 0);
