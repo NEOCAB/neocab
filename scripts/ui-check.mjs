@@ -440,6 +440,13 @@ async function basisLayout(page) {
   await page.getByRole('form', { name: 'Toediening bewerken' }).getByRole('button', { name: 'Toediening opslaan' }).click();
   check('Medicatie: bewerken via de tijd in de tabel', (await page.locator('#smed .data-table.simple tbody tr', { hasText: 'Testmedicament' }).first().textContent()).includes('2 mg'));
 
+  await page.locator('#s10').getByRole('button', { name: 'Toevoegen' }).click();
+  await page.locator('#s10').getByRole('menuitem', { name: 'Perifeer infuus' }).click();
+  const perCard = page.locator('#s10 article', { hasText: 'Perifeer infuus' }).last();
+  check('Perifeer infuus: alleen Type en Locatie, geen maat, inbrengdiepte of tippositie', (await perCard.getByLabel('Locatie').count()) === 1 && (await perCard.getByLabel('Maat').count()) === 0 && (await perCard.getByLabel(/Inbrengdiepte/).count()) === 0 && (await perCard.getByLabel(/Tippositie/).count()) === 0);
+  await perCard.getByRole('button', { name: /verwijderen/i }).click();
+  await page.getByRole('alertdialog').getByRole('button', { name: 'Verwijderen' }).click();
+
   // Contactgegevens ouders in sectie 12
   const mother = page.locator('#s12').getByLabel('Telefoonnummer moeder', { exact: true });
   const partner = page.locator('#s12').getByLabel('Telefoonnummer partner', { exact: true });

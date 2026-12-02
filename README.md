@@ -276,6 +276,10 @@ In *Toestand bij verwijzing* en in *Stabilisatie* staat één tekstvak met de ne
 
 Op basis van de vergelijking met een ziekenhuisformulier zijn toegevoegd: bij Verwijzing *DD neonatoloog/fellow* en *DD arts-assistent/PA*, *Heeft de verwijzer de aanbevelingen begrepen?* en *Besluit tot transport* (transport, geen transport met reden, naar ander centrum, geweigerd wegens bedden); bij Dispatch het transportteam (arts/PA, verpleegkundige 1 en 2). Alles staat ook in het verslag. Medicatie en infusen staan samen in één sectie en één tabel op tijd (toevoegen via een menu: toediening of infuus; in verslag en pdf blijven het twee tabellen). Het tabblad Beleid in het meetmoment is vervallen; bestaande beleidsaanpassingen blijven in verslag en pdf staan. Bewust niet overgenomen: afspraakvinkjes, lab/röntgen voor transport, handelingen voor transport, reanimatieblok.
 
+## Ingebrachte materialen: velden per type
+
+Locatie staat bij elk materiaal. Perifeer infuus: verder niets. UVC, PICC, maagsonde, Replogle en thoraxdrain: maat, inbrengdiepte en tippositie. UAC: idem. Arterielijn: alleen tippositie en controle. Urinekatheter: maat en inbrengdiepte. De endotracheale tube heeft een eigen formulier. De indeling staat in `LINE_FIELDS` (`src/domain/labels.ts`).
+
 ## Checklist voor vertrek
 
 De checklist bevat 13 punten in één lijst zonder groepskopjes: tube gefixeerd, beademingsapparaat getest, extra medicatie, overplaatsingsbrieven (één punt), bloed van moeder, ontvangende unit gebeld, informatiekaart, telefoonnummer ouders, gasvoorraad, temperatuur en glucose, voeding, route aan ouders en neuro-developmental voorzorgsmaatregelen. Drie standen per punt: nog niet, gedaan, n.v.t. De checklist komt niet in verslag, pdf of brief. Punten uit oudere concepten die niet meer bestaan vervallen; nieuwe punten staan op "nog niet".

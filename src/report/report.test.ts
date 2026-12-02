@@ -65,6 +65,23 @@ describe('verslag', () => {
     expect(/[^\x00-\x7f]/.test(rtf)).toBe(false);
   });
 
+  it('toont per ingebracht materiaal alleen de relevante velden', () => {
+    const t = sampleTransport(TZ);
+    const base = { id: 'x', size: 20 as const, sizeUnit: 'G', depthCm: 5 as const, location: 'Hand links', tipPosition: 'ok' };
+    t.lines = [{ ...base, id: 'a', type: 'perifeer_infuus' }, { ...base, id: 'b', type: 'arterielijn' }, { ...base, id: 'c', type: 'urinekatheter' }];
+    const text = reportToText(buildReport(t, TZ));
+    const part = text.slice(text.indexOf('Perifeer infuus'));
+    const per = part.slice(0, part.indexOf('Arterielijn'));
+    expect(per).toContain('Locatie: Hand links');
+    expect(per).not.toMatch(/Maat|Inbrengdiepte|Tippositie/);
+    const art = part.slice(part.indexOf('Arterielijn'), part.indexOf('Urinekatheter'));
+    expect(art).toContain('Tippositie en controle');
+    expect(art).not.toMatch(/Maat|Inbrengdiepte/);
+    const uri = part.slice(part.indexOf('Urinekatheter'));
+    expect(uri.slice(0, 200)).toMatch(/Maat/);
+    expect(uri.slice(0, 200)).not.toContain('Tippositie');
+  });
+
   it('toont besluit en transportteam in het verslag', () => {
     const t = sampleTransport(TZ);
     const base = reportToText(buildReport(t, TZ));

@@ -5,6 +5,7 @@ import {
   CORTICO_OPTIONS,
   LINE_TYPE_LABELS,
   TUBE_ROUTE_OPTIONS,
+  LINE_FIELDS,
   VITAMIN_K_OPTIONS,
   DECISION_OPTIONS,
   YES_NO_UNKNOWN_OPTIONS,
@@ -256,9 +257,12 @@ export function buildReport(t: Transport, timeZone: string = DEFAULT_TIME_ZONE, 
     const blocks: ReportBlock[] = [];
     for (const l of t.lines) {
       const b = new RowBuilder();
+      const fields = LINE_FIELDS[l.type];
       const size = formatNum(l.size);
-      if (size !== null || l.sizeUnit) b.kv('Maat', `${size ?? 'niet ingevuld'}${l.sizeUnit ? ` ${l.sizeUnit}` : ''}`);
-      b.num('Inbrengdiepte', l.depthCm, 'cm').kv('Locatie', l.location).para('Tippositie en controle', l.tipPosition);
+      if (fields.includes('size') && (size !== null || l.sizeUnit)) b.kv('Maat', `${size ?? 'niet ingevuld'}${l.sizeUnit ? ` ${l.sizeUnit}` : ''}`);
+      if (fields.includes('depth')) b.num('Inbrengdiepte', l.depthCm, 'cm');
+      b.kv('Locatie', l.location);
+      if (fields.includes('tip')) b.para('Tippositie en controle', l.tipPosition);
       blocks.push({ card: true, title: LINE_TYPE_LABELS[l.type], rows: b.orEmpty() });
     }
     const tubes = [...t.tubes].sort((a, b) => compareInstants(sortedVersions(a)[0]?.validFrom ?? null, sortedVersions(b)[0]?.validFrom ?? null));

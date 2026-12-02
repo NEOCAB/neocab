@@ -110,6 +110,21 @@ export const LINE_TYPE_LABELS: Record<LineType, string> = {
   endotracheale_tube: 'Endotracheale tube',
 };
 
+/** Welke velden bij welk ingebracht materiaal worden geregistreerd (Locatie staat altijd aan). */
+export type LineField = 'size' | 'depth' | 'tip';
+const ALL_LINE_FIELDS: LineField[] = ['size', 'depth', 'tip'];
+export const LINE_FIELDS: Record<Exclude<LineType, 'endotracheale_tube'>, LineField[]> = {
+  perifeer_infuus: [],
+  uvc: ALL_LINE_FIELDS,
+  uac: ALL_LINE_FIELDS,
+  picc: ALL_LINE_FIELDS,
+  arterielijn: ['tip'],
+  maagsonde: ALL_LINE_FIELDS,
+  replogle: ALL_LINE_FIELDS,
+  urinekatheter: ['size', 'depth'],
+  thoraxdrain: ALL_LINE_FIELDS,
+};
+
 export const LINE_TYPES = Object.keys(LINE_TYPE_LABELS) as LineType[];
 
 export function tubeDepthLabel(route: TubeRoute): string {

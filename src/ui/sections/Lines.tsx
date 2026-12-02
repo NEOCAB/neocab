@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { EndotrachealTube, Line, TubeVersion } from '../../domain/types';
-import { LINE_TYPE_LABELS, LINE_TYPES, TUBE_ROUTE_OPTIONS, optionLabel, tubeDepthLabel } from '../../domain/labels';
+import { LINE_FIELDS, LINE_TYPE_LABELS, LINE_TYPES, TUBE_ROUTE_OPTIONS, optionLabel, tubeDepthLabel } from '../../domain/labels';
 import { newLine, newTube, newTubeVersion } from '../../domain/factory';
 import { formatNum } from '../../domain/num';
 import { compareInstants, formatInstant, nowInstant } from '../../domain/time';
@@ -13,6 +13,7 @@ import type { SectionProps } from './BasicSections';
 const LINE_ONLY_TYPES = LINE_TYPES.filter((x): x is Line['type'] => x !== 'endotracheale_tube').map((v) => ({ value: v, label: LINE_TYPE_LABELS[v] }));
 
 function LineCard({ line, onChange, onDelete }: { line: Line; onChange: (l: Line) => void; onDelete: () => void }) {
+  const fields = LINE_FIELDS[line.type];
   return (
     <article className="card" aria-label={LINE_TYPE_LABELS[line.type]}>
       <header className="card-head">
@@ -24,10 +25,10 @@ function LineCard({ line, onChange, onDelete }: { line: Line; onChange: (l: Line
       </header>
       <div className="grid">
         <SelectField label="Type" value={line.type} onChange={(v) => v && onChange({ ...line, type: v })} options={LINE_ONLY_TYPES} emptyLabel={null} />
-        <NumberField label="Maat" value={line.size} onChange={(v) => onChange({ ...line, size: v })} rules={{ min: 0 }} />
-        <NumberField label="Inbrengdiepte (indien van toepassing)" unit="cm" value={line.depthCm} onChange={(v) => onChange({ ...line, depthCm: v })} rules={{ min: 0 }} />
+        {fields.includes('size') && <NumberField label="Maat" value={line.size} onChange={(v) => onChange({ ...line, size: v })} rules={{ min: 0 }} />}
+        {fields.includes('depth') && <NumberField label="Inbrengdiepte (indien van toepassing)" unit="cm" value={line.depthCm} onChange={(v) => onChange({ ...line, depthCm: v })} rules={{ min: 0 }} />}
         <TextField label="Locatie" value={line.location} onChange={(v) => onChange({ ...line, location: v })} />
-        <TextField label="Tippositie en controle" value={line.tipPosition} onChange={(v) => onChange({ ...line, tipPosition: v })} />
+        {fields.includes('tip') && <TextField label="Tippositie en controle" value={line.tipPosition} onChange={(v) => onChange({ ...line, tipPosition: v })} />}
       </div>
     </article>
   );
