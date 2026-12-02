@@ -255,15 +255,13 @@ async function basisLayout(page) {
   await page.getByRole('button', { name: 'Hervatten' }).first().click();
   await page.waitForSelector('#s3');
   check('ABCD: ingevulde tekst blijft na heropenen staan en de letters blijven erin', (await page.locator('#s3 .abcd textarea').inputValue()).includes('A Airway: vrij, geen stridor') && (await page.locator('#s5 .abcd textarea').inputValue()).includes('I Infection:'));
-  await page.locator('#s2').getByRole('radio', { name: 'Hoog', exact: true }).check();
-  check('Urgentie (hoog/laag) bij Herkomst en bestemming', await page.locator('#s2').getByRole('radio', { name: 'Hoog', exact: true }).isChecked());
   check('Verwijzing: DD-artsen en besluit met vier uitkomsten', (await page.locator('#s3').getByLabel('DD neonatoloog/fellow').count()) === 1 && (await page.locator('#s3').getByRole('radio', { name: /Heeft de verwijzer/ }).count()) === 0 && (await page.locator('#s3 fieldset', { hasText: 'Besluit tot transport' }).getByRole('radio').count()) === 4);
   check('Besluit: tekstveld alleen bij geen transport of ander centrum', (await page.locator('#s3').getByLabel('Geen transport omdat…').count()) === 0);
   await page.locator('#s3').getByRole('radio', { name: 'Geen transport', exact: true }).check();
   check('Besluit "Geen transport" toont het veld "Geen transport omdat…"', (await page.locator('#s3').getByLabel('Geen transport omdat…').count()) === 1);
   await page.locator('#s3').getByRole('radio', { name: 'Transport', exact: true }).check();
   check('Dispatch: transportteam met drie velden', (await page.locator('#sdispatch').getByLabel('Arts/PA').count()) === 1 && (await page.locator('#sdispatch').getByLabel('Verpleegkundige 1').count()) === 1 && (await page.locator('#sdispatch').getByLabel('Verpleegkundige 2').count()) === 1);
-  check('Medicatie en infusen: één sectie met twee onderdelen', (await page.locator('#smed h2').count()) === 1 && (await page.locator('#smed #s8').count()) === 1 && (await page.locator('#smed #s9').count()) === 1);
+  check('Medicatie en infusen: één sectie met één tabel', (await page.locator('#smed h2').count()) === 1 && (await page.locator('#smed .data-table').count()) <= 1);
   const sub3 = await page.locator('#s3 h3.subsection-title').allTextContents();
   check('Verwijzing bevat Zwangerschap en geboorte, Toestand bij verwijzing en Advies (zonder "(optioneel)")', JSON.stringify(sub3) === JSON.stringify(['Zwangerschap en geboorte', 'Toestand bij verwijzing', 'Advies', 'Besluit']) && (await page.locator('#s3').getByLabel('Advies bij verwijzing', { exact: true }).count()) === 1 && (await page.locator('#s4').count()) === 0, sub3.join(' | '));
   // Therapeutische hypothermie als reden van overplaatsing: Thompson Score bij Verwijzing.
@@ -407,38 +405,40 @@ async function basisLayout(page) {
   check('Geen horizontaal scrollen op 390 px (formulier)', await noHorizontalScroll(page));
 
   // Infuus
-  await page.locator('#s9').getByRole('button', { name: 'Toevoegen', exact: true }).click();
+  await page.locator('#smed').getByRole('button', { name: 'Toevoegen', exact: true }).click();
+  await page.locator('#smed').getByRole('menuitem', { name: 'Infuus', exact: true }).click();
   await page.getByRole('group', { name: 'Infuus starten' }).getByLabel('2. Medicatie en concentratie', { exact: true }).fill('Glucose 10%');
   await page.getByRole('group', { name: 'Infuus starten' }).getByLabel('3. Pompsnelheid', { exact: true }).fill('0');
   check('Pompsnelheid 0 geweigerd', await page.getByText('De waarde moet groter dan 0 zijn.').isVisible());
   await page.getByRole('group', { name: 'Infuus starten' }).getByLabel('3. Pompsnelheid', { exact: true }).fill('3,2');
   await page.getByRole('button', { name: 'Starten' }).click();
-  const infRows = await page.locator('#s9 .data-table.simple tbody tr').allTextContents();
-  const rateAlign = await page.locator('#s9 .data-table.simple tbody td').nth(1).evaluate((e) => getComputedStyle(e).textAlign);
+  const infRows = await page.locator('#smed .data-table.simple tbody tr', { hasText: 'Glucose' }).allTextContents();
+  const rateAlign = await page.locator('#smed .data-table.simple tbody tr', { hasText: 'Glucose' }).locator('td').nth(1).evaluate((e) => getComputedStyle(e).textAlign);
   check('Pompsnelheid links uitgelijnd', rateAlign === 'left' || rateAlign === 'start', rateAlign);
-  check('Infusen als tabel: gestart infuus staat als rij met snelheid; geen kolom Stop', infRows.length === 1 && infRows[0].includes('Glucose 10%') && infRows[0].includes('3,2 mL/uur') && !(await page.locator('#s9 thead').textContent()).includes('Stop'), JSON.stringify(infRows));
-  await page.locator('#s9 .row-edit').first().click();
+  check('Infusen als tabel: gestart infuus staat als rij met snelheid; geen kolom Stop', infRows.length === 1 && infRows[0].includes('Glucose 10%') && infRows[0].includes('3,2 mL/uur') && !(await page.locator('#smed thead').textContent()).includes('Stop'), JSON.stringify(infRows));
+  await page.locator('#smed .data-table.simple tbody tr', { hasText: 'Glucose' }).locator('.row-edit').first().click();
   await page.getByRole('button', { name: 'Snelheid wijzigen' }).click();
   await page.getByLabel('Nieuwe pompsnelheid', { exact: true }).fill('4');
   await page.getByRole('button', { name: 'Wijziging opslaan' }).click();
   check('Stoptijd leeg zolang infuus loopt', await page.getByText('Loopt nog — stoptijd wordt ingevuld bij Stoppen.').isVisible());
-  await page.locator('#s9').getByRole('button', { name: 'Sluiten' }).click();
-  const infRow = await page.locator('#s9 .data-table.simple tbody tr').first().textContent();
-  check('Infusentabel: huidige pompsnelheid met eenheid bovenaan, eerdere grijs eronder (tot …)', /4 mL\/uur\s*3,2 mL\/uur tot \d/.test(infRow) && (await page.locator('#s9 .cell-history').count()) === 1 && !(await page.locator('#s9 thead').textContent()).includes('mL/uur'), infRow);
+  await page.locator('#smed').getByRole('button', { name: 'Sluiten' }).click();
+  const infRow = await page.locator('#smed .data-table.simple tbody tr', { hasText: 'Glucose' }).first().textContent();
+  check('Infusentabel: huidige pompsnelheid met eenheid bovenaan, eerdere grijs eronder (tot …)', /4 mL\/uur\s*3,2 mL\/uur tot \d/.test(infRow) && (await page.locator('#smed .cell-history').count()) === 1 && !(await page.locator('#smed thead').textContent()).includes('mL/uur'), infRow);
 
   // Medicatie als tabel: toevoegen via editor, bewerken via de tijd in de tabel
-  await page.locator('#s8').getByRole('button', { name: 'Toevoegen', exact: true }).click();
+  await page.locator('#smed').getByRole('button', { name: 'Toevoegen', exact: true }).click();
+  await page.locator('#smed').getByRole('menuitem', { name: 'Toediening', exact: true }).click();
   const medForm = page.getByRole('form', { name: 'Nieuwe toediening' });
   await medForm.getByLabel('Medicament', { exact: true }).fill('Testmedicament');
   await medForm.getByLabel('Dosis', { exact: true }).fill('1,5');
   await medForm.getByLabel('Eenheid dosis', { exact: true }).fill('mg');
   await medForm.getByRole('button', { name: 'Toediening opslaan' }).click();
-  const medRows = await page.locator('#s8 .data-table.simple tbody tr').allTextContents();
+  const medRows = await page.locator('#smed .data-table.simple tbody tr', { hasText: 'Testmedicament' }).allTextContents();
   check('Medicatie als tabel: toediening als rij met dosis en eenheid', medRows.length === 1 && medRows[0].includes('Testmedicament') && medRows[0].includes('1,5 mg'), JSON.stringify(medRows));
-  await page.locator('#s8 .row-edit').first().click();
+  await page.locator('#smed .data-table.simple tbody tr', { hasText: 'Testmedicament' }).locator('.row-edit').first().click();
   await page.getByRole('form', { name: 'Toediening bewerken' }).getByLabel('Dosis', { exact: true }).fill('2');
   await page.getByRole('form', { name: 'Toediening bewerken' }).getByRole('button', { name: 'Toediening opslaan' }).click();
-  check('Medicatie: bewerken via de tijd in de tabel', (await page.locator('#s8 .data-table.simple tbody tr').first().textContent()).includes('2 mg'));
+  check('Medicatie: bewerken via de tijd in de tabel', (await page.locator('#smed .data-table.simple tbody tr', { hasText: 'Testmedicament' }).first().textContent()).includes('2 mg'));
 
   // Contactgegevens ouders in sectie 12
   const mother = page.locator('#s12').getByLabel('Telefoonnummer moeder', { exact: true });
@@ -462,7 +462,7 @@ async function basisLayout(page) {
     ['Medische overplaatsingsbrief', 'Verpleegkundige overplaatsingsbrief', 'Route en contactgegevens van het ontvangend ziekenhuis meegegeven aan ouders', 'Neuro-ontwikkeling (houding, licht en geluidsreductie)', 'Tube gefixeerd', 'Maagsonde in situ', 'Bloed van moeder mee (1 EDTA en 1 stolbuis per kind)', 'Telefoonnummer van ouders genoteerd'].every((x) => checkTexts.includes(x)),
     checkTexts.join(' | '),
   );
-  check('Geen toelichting bij lopende infusen', (await page.locator('#s9 .section-intro').count()) === 0);
+  check('Geen toelichting bij lopende infusen', (await page.locator('#smed .section-intro').count()) === 0);
   const cls = async (i) => (await rows.nth(i).locator('.check-box').getAttribute('class')) ?? '';
   await rows.nth(0).click();
   const c1 = await cls(0);
@@ -569,7 +569,7 @@ async function basisLayout(page) {
   check('Import: melding bij tekst zonder code', (await other.getByRole('alert').textContent())?.includes('Geen overdrachtscode gevonden'));
   await other.getByLabel('Of open een overdrachtsbestand', { exact: true }).setInputFiles(hoPath);
   await other.waitForSelector('#s1');
-  const imported = [await other.getByLabel('Naam kind', { exact: true }).inputValue(), await other.getByLabel('Patiëntnummer', { exact: true }).inputValue(), await other.locator('#s9 .data-table tbody tr').count(), await other.locator('#s8 .data-table tbody tr').count()];
+  const imported = [await other.getByLabel('Naam kind', { exact: true }).inputValue(), await other.getByLabel('Patiëntnummer', { exact: true }).inputValue(), await other.locator('#smed .data-table tbody tr', { hasText: 'Glucose' }).count(), await other.locator('#smed .data-table tbody tr', { hasText: 'Testmedicament' }).count()];
   check('Import van bestand opent het transport met alle gegevens', imported[0] === 'Testbaby UI' && imported[1] === '0007788' && imported[2] > 0 && imported[3] > 0, JSON.stringify(imported));
   await other.getByRole('button', { name: 'Terug naar overzicht van concepten' }).first().click();
   await other.getByRole('button', { name: 'Transport importeren' }).click();
@@ -693,7 +693,7 @@ for (const [w, h] of [
     const labels = [...document.querySelectorAll('#s2 .party-row .field-label')].map((l) => l.textContent);
     return { rows: rows.length, labels, twoCols: getComputedStyle(rows[0]).gridTemplateColumns.split(' ').length === 12, belowFirst: rows[1].getBoundingClientRect().top >= rows[0].getBoundingClientRect().bottom - 1 };
   });
-  check(`${w}px: verwijzer boven ontvanger, direct invulbaar op het 12-koloms grid, zonder Van/Naar of Wijzigen`, partyLayout.rows === 2 && partyLayout.twoCols && partyLayout.belowFirst && (await page.locator('#s2 .party-summary, #s2 .party-rows legend').count()) === 0 && (await page.locator('#s2').getByRole('button', { name: /wijzigen/ }).count()) === 1, JSON.stringify(partyLayout));
+  check(`${w}px: verwijzer boven ontvanger, direct invulbaar op het 12-koloms grid, zonder Van/Naar of Wijzigen`, partyLayout.rows === 2 && partyLayout.twoCols && partyLayout.belowFirst && (await page.locator('#s2 .party-summary, #s2 legend').count()) === 0 && (await page.locator('#s2').getByRole('button', { name: /wijzigen/ }).count()) === 1, JSON.stringify(partyLayout));
   const blw = await basisLayout(page);
   check(`Basisgegevens op ${w} px: 4 kolommen × 2 rijen`, blw.n === 8 && blw.cols === 4 && blw.rows === 2, JSON.stringify(blw));
   await page.screenshot({ path: `${OUT}/${w}-formulier-top.png` });
@@ -739,9 +739,9 @@ for (const [w, h] of [
     return v ? { sameRow: Math.abs(v.top + v.height / 2 - (h.top + h.height / 2)) < 12, right: sec.right - v.right < 40, icons: document.querySelectorAll('#s6 .view-switch .view-icon svg').length } : null;
   });
   const addButtons = await page.evaluate(() =>
-    ['s8', 's9', 's10'].map((id) => {
+    ['smed', 's10'].map((id) => {
       const sec = document.getElementById(id);
-      const h = sec.querySelector('.section-title, .subsection-title').getBoundingClientRect();
+      const h = sec.querySelector('.section-title').getBoundingClientRect();
       const btn = sec.querySelector('.section-actions .add-button');
       const b = btn.getBoundingClientRect();
       const actions = sec.querySelector('.section-actions').getBoundingClientRect();

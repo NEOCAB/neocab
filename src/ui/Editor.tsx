@@ -18,10 +18,8 @@ import {
   TeamAssessmentSection,
   type Update,
 } from './sections/BasicSections';
-import { Section } from './fields';
 import { TimelineSection } from './sections/Timeline';
-import { MedicationsSection } from './sections/Medications';
-import { InfusionsSection } from './sections/Infusions';
+import { MedicationSection } from './sections/MedicationSection';
 import { LinesSection } from './sections/Lines';
 
 /** Secties in volgorde, gegroepeerd in vier fases (tussenkoppen in het sectiemenu). */
@@ -326,10 +324,7 @@ export function Editor({ initial, repo, onExit, onReport }: { initial: Transport
           <TeamAssessmentSection {...props} />
           <TimelineSection {...props} />
           <LinesSection {...props} />
-          <Section id="smed" title="Medicatie en infusen">
-            <MedicationsSection {...props} />
-            <InfusionsSection {...props} />
-          </Section>
+          <MedicationSection {...props} />
           <ParentsSection {...props} />
           <ChecklistSection {...props} />
           <ClosureSection {...props} />

@@ -7,7 +7,6 @@ import {
   CHECKLIST_LABELS,
   CORTICO_OPTIONS,
   DECISION_OPTIONS,
-  URGENCY_OPTIONS,
   VITAMIN_K_OPTIONS,
   YES_NO_UNKNOWN_OPTIONS,
 } from '../../domain/labels';
@@ -126,7 +125,6 @@ export function ReferralSection({ t, update }: SectionProps) {
           <TextField label="Ontvangende afdeling" value={r.receivingDepartment} onChange={(v) => set('receivingDepartment', v)} />
         </div>
       </div>
-      <Segmented legend="Urgentie" value={r.urgency} onChange={(v) => set('urgency', v)} options={URGENCY_OPTIONS} />
       <h3 className="subsection-title">Reden van overplaatsing</h3>
       {/* Vaste reden; bij therapeutische hypothermie verschijnen bij Verwijzing (onder Disability) asfyxie en Thompsonscore. */}
       <div className="reason-options">

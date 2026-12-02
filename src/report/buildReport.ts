@@ -7,7 +7,6 @@ import {
   TUBE_ROUTE_OPTIONS,
   VITAMIN_K_OPTIONS,
   DECISION_OPTIONS,
-  URGENCY_OPTIONS,
   YES_NO_UNKNOWN_OPTIONS,
   optionLabel,
   tubeDepthLabel,
@@ -176,7 +175,6 @@ export function buildReport(t: Transport, timeZone: string = DEFAULT_TIME_ZONE, 
       .kv('Telefoonnummer verwijzer', r.referrerPhone)
       .kv('Ontvangende afdeling', r.receivingDepartment)
       .kv('Ontvangend ziekenhuis', r.receivingHospital)
-      .kv('Urgentie', optionLabel(URGENCY_OPTIONS, r.urgency))
       .para('Reden van overplaatsing', [r.therapeuticHypothermia ? 'Therapeutische hypothermie' : '', r.reason.trim()].filter(Boolean).join('\n'));
     sections.push({ title: 'Herkomst en bestemming', blocks: [{ rows: b.orEmpty() }] });
   }
@@ -390,6 +388,30 @@ function rateHistory(inf: Infusion, short: (i: Instant) => string): string {
   else if (rates.length) lines.push(fmt(rates[rates.length - 1].rateMlPerHour));
   for (let i = rates.length - (inf.stopAt ? 1 : 2); i >= 0; i--) lines.push(`${fmt(rates[i].rateMlPerHour)} tot ${short(ends[i])}`);
   return lines.join('\n');
+}
+
+/** Eén tabel voor toedieningen en infusen, op tijd (infuus: starttijd); bij een infuus staat de pompsnelheid in de dosiskolom. */
+export type MedicationOrInfusion = { kind: 'med'; item: MedicationAdministration } | { kind: 'inf'; item: Infusion };
+export function medicationInfusionTable(meds: MedicationAdministration[], infusions: Infusion[], timeZone: string): { table: ReportTable; rows: MedicationOrInfusion[] } {
+  const at = (r: MedicationOrInfusion) => (r.kind === 'med' ? r.item.at : r.item.startAt);
+  const rows: MedicationOrInfusion[] = [...meds.map((item) => ({ kind: 'med' as const, item })), ...infusions.map((item) => ({ kind: 'inf' as const, item }))].sort((a, b) => compareInstants(at(a), at(b)));
+  const all = rows.flatMap((r) => (r.kind === 'med' ? [r.item.at] : [r.item.startAt, r.item.stopAt, ...r.item.rates.map((x) => x.at)]));
+  const time = timeCells(all, timeZone);
+  const short = (i: Instant) => time(i).replace('\n', ' ');
+  return {
+    rows,
+    table: {
+      simple: true,
+      rowLabel: 'Regel',
+      columns: [simpleColumn('Tijd', '', true), simpleColumn('Medicament'), { ...simpleColumn('Dosis of pompsnelheid'), historyLines: true }, simpleColumn('Route')],
+      rows: rows.map((r) => {
+        if (r.kind === 'inf') return [time(r.item.startAt), r.item.name, rateHistory(r.item, short), 'Infuus'];
+        const m = r.item;
+        const dose = formatNum(m.dose);
+        return [time(m.at), m.name, dose !== null || m.doseUnit ? `${dose ?? '?'}${m.doseUnit ? ` ${m.doseUnit}` : ''}` : '', m.route];
+      }),
+    },
+  };
 }
 
 export function infusionTable(infusions: Infusion[], timeZone: string): { table: ReportTable; rows: Infusion[] } {

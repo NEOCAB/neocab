@@ -606,21 +606,6 @@ export function Section({ id, title, children, intro, actions }: { id: string; t
   );
 }
 
-/** Onderdeel binnen een sectie, met eigen kop (niveau 3) en eventueel toevoegknop; voor samengevoegde secties. */
-export function SubSection({ id, title, children, actions }: { id: string; title: string; children: ReactNode; actions?: ReactNode }) {
-  return (
-    <div id={id} className="sub-section">
-      <div className="section-head">
-        <h3 id={`${id}-title`} className="subsection-title">
-          {title}
-        </h3>
-        {actions && <div className="section-actions">{actions}</div>}
-      </div>
-      {children}
-    </div>
-  );
-}
-
 /** Toevoegknop rechtsboven in een sectie: icoon "add circle" met tekst (op een smal scherm alleen het icoon). */
 export function AddButton({ label, onClick, shortcut }: { label: string; onClick: () => void; shortcut?: string }) {
   return (

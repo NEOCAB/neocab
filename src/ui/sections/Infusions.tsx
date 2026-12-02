@@ -4,13 +4,9 @@ import { newId, newInfusion } from '../../domain/factory';
 import { formatNum } from '../../domain/num';
 import { formatInstant, nowInstant } from '../../domain/time';
 import { sortedRates } from '../../domain/timeline';
-import { EditIcon } from '../icons';
-import { AddButton, DateTimeField, IconButton, NumberField, SubSection, TextField } from '../fields';
+import { DateTimeField, IconButton, NumberField, TextField } from '../fields';
 import { useTimeZone } from '../context';
 import { useConfirm } from '../confirm';
-import { infusionTable } from '../../report/buildReport';
-import { DataTable, TimeStamp } from '../DataTable';
-import type { SectionProps } from './BasicSections';
 
 const RATE_RULES = { positive: true };
 
@@ -50,7 +46,7 @@ function RateChangeForm({ onSave, onCancel }: { onSave: (at: Instant, rate: numb
   );
 }
 
-function InfusionCard({ inf, onChange, onDelete, onClose }: { inf: Infusion; onChange: (i: Infusion) => void; onDelete: () => void; onClose: () => void }) {
+export function InfusionCard({ inf, onChange, onDelete, onClose }: { inf: Infusion; onChange: (i: Infusion) => void; onDelete: () => void; onClose: () => void }) {
   const tz = useTimeZone();
   const confirm = useConfirm();
   const [changing, setChanging] = useState(false);
@@ -155,7 +151,7 @@ function InfusionCard({ inf, onChange, onDelete, onClose }: { inf: Infusion; onC
   );
 }
 
-function NewInfusionForm({ onStart, onCancel }: { onStart: (i: Infusion) => void; onCancel: () => void }) {
+export function NewInfusionForm({ onStart, onCancel }: { onStart: (i: Infusion) => void; onCancel: () => void }) {
   const tz = useTimeZone();
   const [draft, setDraft] = useState<Infusion>(() => newInfusion(tz));
   const [error, setError] = useState<string | null>(null);
@@ -189,78 +185,5 @@ function NewInfusionForm({ onStart, onCancel }: { onStart: (i: Infusion) => void
         </button>
       </div>
     </div>
-  );
-}
-
-export function InfusionsSection({ t, update }: SectionProps) {
-  const tz = useTimeZone();
-  const [adding, setAdding] = useState(false);
-  // Geopend infuus (tik op de starttijd in de tabel); wijzigingen worden direct vastgelegd, zoals voorheen.
-  const [openId, setOpenId] = useState<string | null>(null);
-  const confirm = useConfirm();
-  const setInf = (i: Infusion) => update((x) => ({ ...x, infusions: x.infusions.map((y) => (y.id === i.id ? i : y)) }));
-  const { table, rows } = infusionTable(t.infusions, tz);
-  const open = t.infusions.find((i) => i.id === openId) ?? null;
-  return (
-    <SubSection
-      id="s9"
-      title="Infusen"
-      actions={
-        !adding &&
-        !open && (
-          <AddButton label="Toevoegen" onClick={() => setAdding(true)} />
-        )
-      }
-    >
-      {adding && (
-        <NewInfusionForm
-          onCancel={() => setAdding(false)}
-          onStart={(i) => {
-            update((x) => ({ ...x, infusions: [...x.infusions, i] }));
-            setAdding(false);
-          }}
-        />
-      )}
-      {open && (
-        <div className="list">
-          <InfusionCard
-            key={open.id}
-            inf={open}
-            onChange={setInf}
-            onClose={() => setOpenId(null)}
-            onDelete={() => {
-              void confirm(`Infuus ${open.name || ''} met de volledige snelheidshistorie verwijderen?`).then((ok) => {
-                if (!ok) return;
-                update((x) => ({ ...x, infusions: x.infusions.filter((y) => y.id !== open.id) }));
-                setOpenId(null);
-              });
-            }}
-          />
-        </div>
-      )}
-      {rows.length === 0 ? (
-        !adding && <p className="muted">Nog geen infusen.</p>
-      ) : (
-        <DataTable
-          table={table}
-          caption="Infusen: één rij per infuus"
-          rowClassName={(r) => (openId === rows[r].id ? 'editing' : '')}
-          renderKeyCell={(r, v) => (
-            <button
-              type="button"
-              className="row-edit"
-              aria-label={`Infuus ${rows[r].name || ''} van ${formatInstant(rows[r].startAt, tz) || 'onbekend tijdstip'} openen`}
-              onClick={() => {
-                setOpenId(rows[r].id);
-                setAdding(false);
-              }}
-            >
-              <TimeStamp value={v} />
-              <span className="edit-icon"><EditIcon /></span>
-            </button>
-          )}
-        />
-      )}
-    </SubSection>
   );
 }

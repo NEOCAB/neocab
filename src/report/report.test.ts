@@ -65,16 +65,14 @@ describe('verslag', () => {
     expect(/[^\x00-\x7f]/.test(rtf)).toBe(false);
   });
 
-  it('toont urgentie, besluit en transportteam in het verslag', () => {
+  it('toont besluit en transportteam in het verslag', () => {
     const t = sampleTransport(TZ);
     const base = reportToText(buildReport(t, TZ));
     expect(base).not.toContain('Besluit tot transport');
-    t.referral.urgency = 'hoog';
     t.referralCondition.decision = { dutyNeonatologist: 'Dr. A', dutyResident: 'B', outcome: 'geen_transport', note: 'Geen bed', adviceUnderstood: 'ja' };
     t.dispatch.teamDoctor = 'C';
     t.dispatch.nurse1 = 'D';
     const text = reportToText(buildReport(t, TZ));
-    expect(text).toContain('Urgentie: Hoog');
     expect(text).toContain('Besluit tot transport: Geen transport');
     expect(text).toContain('Geen transport omdat');
     expect(text).toContain('Aanbevelingen begrepen door verwijzer: Ja');

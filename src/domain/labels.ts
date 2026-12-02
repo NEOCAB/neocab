@@ -3,7 +3,6 @@ import type {
   ChecklistKey,
   ChecklistStatus,
   TransportDecision,
-  Urgency,
   Corticosteroids,
   GasKey,
   GasType,
@@ -36,11 +35,6 @@ export const CORTICO_OPTIONS: Options<Corticosteroids> = [
   { value: 'onvolledig', label: 'Onvolledig' },
   { value: 'volledig', label: 'Volledig' },
   { value: 'onbekend', label: 'Onbekend' },
-];
-
-export const URGENCY_OPTIONS: Options<Urgency> = [
-  { value: 'hoog', label: 'Hoog' },
-  { value: 'laag', label: 'Laag' },
 ];
 
 export const DECISION_OPTIONS: Options<TransportDecision> = [

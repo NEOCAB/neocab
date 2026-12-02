@@ -144,7 +144,7 @@ Unit-tests (`npm test`, 85 tests):
 - conceptopslag, hervatten, verwijderen, aanvullen van ontbrekende velden;
 - volledige e-mailtekst en meerpagina-A4-pdf met 63 meetmomenten en lange vrije tekst; alleen instellingen van de actuele modaliteit in de export; “onbekend” en lege waarden correct.
 
-Interfacecontrole (`npm run ui-check`, 237 controles in Chromium): invoerscenario op 390 px (verwijderde velden en onbekend-knoppen, amenorroeduur en gecorrigeerde leeftijd, volgorde sectie 2, contactgegevens ouders in sectie 12, validatieberichten, meetmomenten met modaliteitswissel, achteraf toegevoegd meetmoment, infuus starten/wijzigen, telefoonnummers ouders), herladen met behoud van gegevens en tijden, toetsenbordvolgorde, labels op alle invoervelden, geen horizontaal scrollen van het formulier op 390/768/1024 px, tijdlijn als één tabel met één rij per meetmoment, tubegegevens die op het tijdstip golden in het bewerkformulier, pdf-download en afdrukweergave. Screenshots en pdf's zijn handmatig bekeken.
+Interfacecontrole (`npm run ui-check`, 236 controles in Chromium): invoerscenario op 390 px (verwijderde velden en onbekend-knoppen, amenorroeduur en gecorrigeerde leeftijd, volgorde sectie 2, contactgegevens ouders in sectie 12, validatieberichten, meetmomenten met modaliteitswissel, achteraf toegevoegd meetmoment, infuus starten/wijzigen, telefoonnummers ouders), herladen met behoud van gegevens en tijden, toetsenbordvolgorde, labels op alle invoervelden, geen horizontaal scrollen van het formulier op 390/768/1024 px, tijdlijn als één tabel met één rij per meetmoment, tubegegevens die op het tijdstip golden in het bewerkformulier, pdf-download en afdrukweergave. Screenshots en pdf's zijn handmatig bekeken.
 
 Niet getest op een fysieke iPhone/iPad of in Safari; de datum-/tijdkiezers zien er per browser en systeemtaal anders uit.
 
@@ -274,7 +274,7 @@ In *Toestand bij verwijzing* en in *Stabilisatie* staat één tekstvak met de ne
 
 ## Aanmelding en besluit
 
-Op basis van de vergelijking met een ziekenhuisformulier zijn toegevoegd: *Urgentie* (hoog/laag) bij Herkomst en bestemming; bij Verwijzing *DD neonatoloog/fellow* en *DD arts-assistent/PA*, *Heeft de verwijzer de aanbevelingen begrepen?* en *Besluit tot transport* (transport, geen transport met reden, naar ander centrum, geweigerd wegens bedden); bij Dispatch het transportteam (arts/PA, verpleegkundige 1 en 2). Alles staat ook in het verslag. Medicatie en Infusen staan samen in één sectie met twee onderdelen. Het tabblad Beleid in het meetmoment is vervallen; bestaande beleidsaanpassingen blijven in verslag en pdf staan. Bewust niet overgenomen: afspraakvinkjes, lab/röntgen voor transport, handelingen voor transport, reanimatieblok.
+Op basis van de vergelijking met een ziekenhuisformulier zijn toegevoegd: bij Verwijzing *DD neonatoloog/fellow* en *DD arts-assistent/PA*, *Heeft de verwijzer de aanbevelingen begrepen?* en *Besluit tot transport* (transport, geen transport met reden, naar ander centrum, geweigerd wegens bedden); bij Dispatch het transportteam (arts/PA, verpleegkundige 1 en 2). Alles staat ook in het verslag. Medicatie en infusen staan samen in één sectie en één tabel op tijd (toevoegen via een menu: toediening of infuus; in verslag en pdf blijven het twee tabellen). Het tabblad Beleid in het meetmoment is vervallen; bestaande beleidsaanpassingen blijven in verslag en pdf staan. Bewust niet overgenomen: afspraakvinkjes, lab/röntgen voor transport, handelingen voor transport, reanimatieblok.
 
 ## Checklist voor vertrek
 

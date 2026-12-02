@@ -64,7 +64,6 @@ export function newTransport(timeZone = DEFAULT_TIME_ZONE, now = Date.now()): Tr
       receivingDepartment: '',
       reason: '',
       therapeuticHypothermia: false,
-      urgency: '',
     },
     birth: {
       maternalHistory: '',

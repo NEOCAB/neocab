@@ -17,7 +17,7 @@ export function sectionFilled(t: Transport, id: string): boolean {
     case 's1':
       return text(c.name, c.patientNumber, c.birthDate, c.birthTime) || num(c.gestationalAgeWeeks, c.birthWeightGram, c.currentWeightGram);
     case 's2':
-      return text(r.referringHospital, r.referringDepartment, r.referrerName, r.referrerPhone, r.receivingHospital, r.receivingDepartment, r.reason, r.urgency) || r.therapeuticHypothermia;
+      return text(r.referringHospital, r.referringDepartment, r.referrerName, r.referrerPhone, r.receivingHospital, r.receivingDepartment, r.reason) || r.therapeuticHypothermia;
     case 's3':
       return (
         text(b.maternalHistory, b.antenatalCorticosteroids, b.antenatalMagnesium, b.resuscitation, b.vitaminK, rc.advice, rc.decision.outcome, rc.decision.dutyNeonatologist, rc.decision.dutyResident, rc.decision.note, rc.decision.adviceUnderstood, ...Object.values(rc.notes)) ||

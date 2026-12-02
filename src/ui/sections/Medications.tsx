@@ -1,18 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import type { MedicationAdministration } from '../../domain/types';
 import { DOSE_UNIT_SUGGESTIONS } from '../../domain/labels';
-import { newMedication } from '../../domain/factory';
-import { formatInstant } from '../../domain/time';
-import { medicationTable } from '../../report/buildReport';
-import { DataTable, TimeStamp } from '../DataTable';
-import { EditIcon } from '../icons';
-import { AddButton, DateTimeField, NumberField, SubSection, SelectField, TextField } from '../fields';
+import { DateTimeField, NumberField, SelectField, TextField } from '../fields';
 import { useSettings } from '../context';
-import { useConfirm } from '../confirm';
-import type { SectionProps } from './BasicSections';
 
 /** Invoer of wijziging van één toediening; pas bij Opslaan vastgelegd. */
-function MedicationEditor({ draft, setDraft, isNew, onSave, onCancel, onDelete }: { draft: MedicationAdministration; setDraft: (m: MedicationAdministration) => void; isNew: boolean; onSave: () => void; onCancel: () => void; onDelete?: () => void }) {
+export function MedicationEditor({ draft, setDraft, isNew, onSave, onCancel, onDelete }: { draft: MedicationAdministration; setDraft: (m: MedicationAdministration) => void; isNew: boolean; onSave: () => void; onCancel: () => void; onDelete?: () => void }) {
   const { medicationRoutes } = useSettings();
   const ref = useRef<HTMLFormElement>(null);
   useEffect(() => {
@@ -54,69 +47,5 @@ function MedicationEditor({ draft, setDraft, isNew, onSave, onCancel, onDelete }
         )}
       </div>
     </form>
-  );
-}
-
-export function MedicationsSection({ t, update }: SectionProps) {
-  const { timeZone } = useSettings();
-  const confirm = useConfirm();
-  const [draft, setDraft] = useState<MedicationAdministration | null>(null);
-  const [isNew, setIsNew] = useState(false);
-  // Tabel chronologisch; tik op de tijd om een toediening te bewerken.
-  const { table, rows } = medicationTable(t.medications, timeZone);
-
-  const save = () => {
-    if (!draft) return;
-    update((x) => ({ ...x, medications: x.medications.some((m) => m.id === draft.id) ? x.medications.map((m) => (m.id === draft.id ? draft : m)) : [...x.medications, draft] }));
-    setDraft(null);
-  };
-  const remove = async (m: MedicationAdministration) => {
-    if (await confirm(`Toediening ${m.name || ''} van ${formatInstant(m.at, timeZone) || 'onbekend tijdstip'} verwijderen?`)) {
-      update((x) => ({ ...x, medications: x.medications.filter((y) => y.id !== m.id) }));
-      setDraft(null);
-    }
-  };
-
-  return (
-    <SubSection
-      id="s8"
-      title="Medicatie"
-      actions={
-        !draft && (
-          <AddButton
-            label="Toevoegen"
-            onClick={() => {
-              setDraft(newMedication(timeZone));
-              setIsNew(true);
-            }}
-          />
-        )
-      }
-    >
-      {draft && <MedicationEditor key={draft.id} draft={draft} setDraft={setDraft} isNew={isNew} onSave={save} onCancel={() => setDraft(null)} onDelete={isNew ? undefined : () => void remove(draft)} />}
-      {rows.length === 0 ? (
-        !draft && <p className="muted">Nog geen toedieningen geregistreerd.</p>
-      ) : (
-        <DataTable
-          table={table}
-          caption="Medicatie: één rij per toediening"
-          rowClassName={(r) => (draft && !isNew && draft.id === rows[r].id ? 'editing' : '')}
-          renderKeyCell={(r, v) => (
-            <button
-              type="button"
-              className="row-edit"
-              aria-label={`Toediening ${rows[r].name || ''} van ${formatInstant(rows[r].at, timeZone) || 'onbekend tijdstip'} bewerken`}
-              onClick={() => {
-                setDraft({ ...rows[r] });
-                setIsNew(false);
-              }}
-            >
-              <TimeStamp value={v} />
-              <span className="edit-icon"><EditIcon /></span>
-            </button>
-          )}
-        />
-      )}
-    </SubSection>
   );
 }

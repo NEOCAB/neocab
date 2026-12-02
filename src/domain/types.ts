@@ -49,7 +49,6 @@ export interface Child {
   currentWeightGram: Num;
 }
 
-export type Urgency = '' | 'hoog' | 'laag';
 export type TransportDecision = '' | 'transport' | 'geen_transport' | 'ander_centrum' | 'geweigerd';
 
 export interface Referral {
@@ -63,7 +62,6 @@ export interface Referral {
   reason: string;
   /** Reden van overplaatsing: therapeutische hypothermie (dan ook de Thompsonscore bij Verwijzing). */
   therapeuticHypothermia: boolean;
-  urgency: Urgency;
 }
 
 export interface BloodGasCord {

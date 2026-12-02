@@ -30,7 +30,6 @@ export function sampleTransport(timeZone = DEFAULT_TIME_ZONE): Transport {
       receivingDepartment: '',
       reason: 'Toenemende zuurstofbehoefte en apneus ondanks CPAP. (Fictieve voorbeeldgegevens.)',
       therapeuticHypothermia: false,
-      urgency: 'hoog',
     },
     birth: {
       maternalHistory: 'G2P1, zwangerschap ongecompliceerd tot 33 weken. Spontane weeën. (Fictief.)',
