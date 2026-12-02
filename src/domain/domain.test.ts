@@ -262,7 +262,7 @@ describe('Voortgang per sectie (stipje in het sectiemenu)', () => {
   it('telt alleen echt ingevulde gegevens, geen standaardwaarden', async () => {
     const { sectionFilled } = await import('./progress');
     const t = newTransport();
-    for (const id of ['s1', 's2', 's3', 'sdispatch', 's5', 's6', 's10', 's8', 's9', 's12', 's13', 's14']) expect(sectionFilled(t, id)).toBe(false);
+    for (const id of ['s1', 's2', 's3', 'sdispatch', 's5', 's6', 's10', 'smed', 's12', 's13', 's14']) expect(sectionFilled(t, id)).toBe(false);
     t.child.name = 'Baby';
     t.checklist.gas = 'gedaan';
     t.birth.apgar5 = 0;

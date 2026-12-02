@@ -49,6 +49,9 @@ export interface Child {
   currentWeightGram: Num;
 }
 
+export type Urgency = '' | 'hoog' | 'laag';
+export type TransportDecision = '' | 'transport' | 'geen_transport' | 'ander_centrum' | 'geweigerd';
+
 export interface Referral {
   referredAt: Instant;
   referringHospital: string;
@@ -60,6 +63,7 @@ export interface Referral {
   reason: string;
   /** Reden van overplaatsing: therapeutische hypothermie (dan ook de Thompsonscore bij Verwijzing). */
   therapeuticHypothermia: boolean;
+  urgency: Urgency;
 }
 
 export interface BloodGasCord {
@@ -91,6 +95,20 @@ export interface Asphyxia {
   criteria: AsphyxiaCriterion[];
 }
 
+/** Besluit bij de aanmelding: dienstdoende artsen, uitkomst en afspraken met de verwijzer. */
+export interface Decision {
+  dutyNeonatologist: string;
+  dutyResident: string;
+  outcome: TransportDecision;
+  /** Toelichting: reden van geen transport, of het andere centrum. */
+  note: string;
+  discuss: boolean;
+  placenta: boolean;
+  xrayBurn: boolean;
+  maternalCrossmatch: boolean;
+  adviceUnderstood: YesNoUnknown;
+}
+
 export interface ReferralCondition {
   notes: AbcdNotes;
   advice: string;
@@ -98,12 +116,16 @@ export interface ReferralCondition {
   thompson: ThompsonScore;
   /** Alleen getoond en in het verslag als `referral.therapeuticHypothermia`. */
   asphyxia: Asphyxia;
+  decision: Decision;
 }
 
 /** Dispatch: inzet van de ambulance. */
 export interface Dispatch {
   ambulanceCalledAt: Instant;
   departedWithAmbulanceAt: Instant;
+  teamDoctor: string;
+  nurse1: string;
+  nurse2: string;
 }
 
 export interface TeamAssessment {

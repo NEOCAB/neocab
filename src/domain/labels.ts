@@ -2,6 +2,8 @@ import type {
   AbcdKey,
   ChecklistKey,
   ChecklistStatus,
+  TransportDecision,
+  Urgency,
   Corticosteroids,
   GasKey,
   GasType,
@@ -34,6 +36,18 @@ export const CORTICO_OPTIONS: Options<Corticosteroids> = [
   { value: 'onvolledig', label: 'Onvolledig' },
   { value: 'volledig', label: 'Volledig' },
   { value: 'onbekend', label: 'Onbekend' },
+];
+
+export const URGENCY_OPTIONS: Options<Urgency> = [
+  { value: 'hoog', label: 'Hoog' },
+  { value: 'laag', label: 'Laag' },
+];
+
+export const DECISION_OPTIONS: Options<TransportDecision> = [
+  { value: 'transport', label: 'Transport' },
+  { value: 'geen_transport', label: 'Geen transport' },
+  { value: 'ander_centrum', label: 'Naar ander centrum' },
+  { value: 'geweigerd', label: 'Geweigerd, bedden te kort' },
 ];
 
 export const YES_NO_UNKNOWN_OPTIONS: Options<YesNoUnknown> = [

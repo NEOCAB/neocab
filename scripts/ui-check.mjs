@@ -196,7 +196,7 @@ async function basisLayout(page) {
   check('Donkere modus: automatisch volgens het apparaat', autoDark !== lightBg, `${lightBg} → ${autoDark}`);
   await page.emulateMedia({ colorScheme: 'light' });
   await page.getByRole('button', { name: 'Menu', exact: true }).click();
-  check('Menu op telefoon: secties, verslag en export, weergave en tekstgrootte', (await page.locator('.menu-sheet .menu-sections button').count()) === 12 && (await page.locator('.menu-sheet').getByRole('button', { name: /Verslag/ }).count()) === 1 && (await page.locator('.menu-sheet .theme-button').count()) === 1 && (await page.locator('.menu-sheet').getByLabel('Grotere tekst').count()) === 1);
+  check('Menu op telefoon: secties, verslag en export, weergave en tekstgrootte', (await page.locator('.menu-sheet .menu-sections button').count()) === 11 && (await page.locator('.menu-sheet').getByRole('button', { name: /Verslag/ }).count()) === 1 && (await page.locator('.menu-sheet .theme-button').count()) === 1 && (await page.locator('.menu-sheet').getByLabel('Grotere tekst').count()) === 1);
   const themeBtn = page.locator('.menu-sheet .theme-button');
   await themeBtn.click();
   check('Weergaveknop: eerste tik = licht', (await page.evaluate(() => document.documentElement.dataset.theme)) === 'light');
@@ -215,15 +215,15 @@ async function basisLayout(page) {
   check('Formulier maximaal 900 px breed', (await page.locator('main.form').evaluate((e) => e.getBoundingClientRect().width)) <= 900.5);
   // Material Symbols bij alle 12 sectiekoppen
   const iconCount = await page.locator('main.form > section h2 .section-icon svg').count();
-  check('Icoon bij alle 12 sectiekoppen', iconCount === 12, String(iconCount));
+  check('Icoon bij alle 11 sectiekoppen', iconCount === 11, String(iconCount));
 
   const bl = await basisLayout(page);
   check('Basisgegevens op 390 px: 2 kolommen × 4 rijen', bl.n === 8 && bl.cols === 2 && bl.rows === 4, JSON.stringify(bl));
 
   // Box 5 Dispatch tussen box 4 en (nu) 6
   const order = await page.locator('main.form > section h2').allTextContents();
-  check('Herkomst en bestemming, dan Verwijzing (samengevoegd), Dispatch en Stabilisatie', JSON.stringify(order.slice(0, 5)) === JSON.stringify(['Basisgegevens kind', 'Herkomst en bestemming', 'Verwijzing', 'Dispatch', 'Stabilisatie']) && order.length === 12, order.join(' | '));
-  check('Ingebrachte materialen staat vóór Medicatie', order.indexOf('Ingebrachte materialen') === order.indexOf('Medicatie') - 1, order.join(' | '));
+  check('Herkomst en bestemming, dan Verwijzing (samengevoegd), Dispatch en Stabilisatie', JSON.stringify(order.slice(0, 5)) === JSON.stringify(['Basisgegevens kind', 'Herkomst en bestemming', 'Verwijzing', 'Dispatch', 'Stabilisatie']) && order.length === 11, order.join(' | '));
+  check('Ingebrachte materialen staat vóór Medicatie', order.indexOf('Ingebrachte materialen') === order.indexOf('Medicatie en infusen') - 1, order.join(' | '));
   // Ingebrachte materialen: toevoegknop met menu
   const linesBefore = await page.locator('#s10 .card').count();
   await page.locator('#s10').getByRole('button', { name: 'Toevoegen' }).click();
@@ -255,8 +255,17 @@ async function basisLayout(page) {
   await page.getByRole('button', { name: 'Hervatten' }).first().click();
   await page.waitForSelector('#s3');
   check('ABCD: ingevulde tekst blijft na heropenen staan en de letters blijven erin', (await page.locator('#s3 .abcd textarea').inputValue()).includes('A Airway: vrij, geen stridor') && (await page.locator('#s5 .abcd textarea').inputValue()).includes('I Infection:'));
+  await page.locator('#s2').getByRole('radio', { name: 'Hoog', exact: true }).check();
+  check('Urgentie (hoog/laag) bij Herkomst en bestemming', await page.locator('#s2').getByRole('radio', { name: 'Hoog', exact: true }).isChecked());
+  check('Verwijzing: DD-artsen, vijf afspraakvinkjes en besluit met vier uitkomsten', (await page.locator('#s3').getByLabel('DD neonatoloog/fellow').count()) === 1 && (await page.locator('#s3 .decision-checks input[type=checkbox]').count()) === 4 && (await page.locator('#s3').getByRole('radio', { name: /Heeft de verwijzer/ }).count()) === 0 && (await page.locator('#s3 fieldset', { hasText: 'Besluit tot transport' }).getByRole('radio').count()) === 4);
+  check('Besluit: tekstveld alleen bij geen transport of ander centrum', (await page.locator('#s3').getByLabel('Geen transport omdat…').count()) === 0);
+  await page.locator('#s3').getByRole('radio', { name: 'Geen transport', exact: true }).check();
+  check('Besluit "Geen transport" toont het veld "Geen transport omdat…"', (await page.locator('#s3').getByLabel('Geen transport omdat…').count()) === 1);
+  await page.locator('#s3').getByRole('radio', { name: 'Transport', exact: true }).check();
+  check('Dispatch: transportteam met drie velden', (await page.locator('#sdispatch').getByLabel('Arts/PA').count()) === 1 && (await page.locator('#sdispatch').getByLabel('Verpleegkundige 1').count()) === 1 && (await page.locator('#sdispatch').getByLabel('Verpleegkundige 2').count()) === 1);
+  check('Medicatie en infusen: één sectie met twee onderdelen', (await page.locator('#smed h2').count()) === 1 && (await page.locator('#smed #s8').count()) === 1 && (await page.locator('#smed #s9').count()) === 1);
   const sub3 = await page.locator('#s3 h3.subsection-title').allTextContents();
-  check('Verwijzing bevat Zwangerschap en geboorte, Toestand bij verwijzing en Advies (zonder "(optioneel)")', JSON.stringify(sub3) === JSON.stringify(['Zwangerschap en geboorte', 'Toestand bij verwijzing', 'Advies']) && (await page.locator('#s3').getByLabel('Advies bij verwijzing', { exact: true }).count()) === 1 && (await page.locator('#s4').count()) === 0, sub3.join(' | '));
+  check('Verwijzing bevat Zwangerschap en geboorte, Toestand bij verwijzing en Advies (zonder "(optioneel)")', JSON.stringify(sub3) === JSON.stringify(['Zwangerschap en geboorte', 'Toestand bij verwijzing', 'Advies', 'Besluit']) && (await page.locator('#s3').getByLabel('Advies bij verwijzing', { exact: true }).count()) === 1 && (await page.locator('#s4').count()) === 0, sub3.join(' | '));
   // Therapeutische hypothermie als reden van overplaatsing: Thompson Score bij Verwijzing.
   const th = page.locator('#s2').getByRole('checkbox', { name: 'Therapeutische hypothermie' });
   check('Reden van overplaatsing: optie Therapeutische hypothermie, standaard uit; geen Thompson Score', (await th.count()) === 1 && !(await th.isChecked()) && (await page.locator('#s3 .thompson').count()) === 0);
@@ -270,7 +279,7 @@ async function basisLayout(page) {
     const labelSize = parseFloat(getComputedStyle(prev.querySelector('.field-label')).fontSize);
     return { underDisability: !!prev && !!prev.querySelector('textarea'), subs: [...(panel?.querySelectorAll('h4') ?? [])].map((h) => h.textContent), noTitle: !panel.querySelector('h3, .hypothermia-note'), notBigger: sizes.every((x) => x === 17) };
   });
-  check('Na kiezen: blauw vlak onder het ABCD-vak (zonder eigen kop of toelichting) met Perinatale asfyxie en Thompson Score (9 onderdelen), kopjes als kaartkop (K4, 17 px)', panelPlace.underDisability && panelPlace.noTitle && panelPlace.notBigger && JSON.stringify(panelPlace.subs) === JSON.stringify(['Perinatale asfyxie', 'Thompson Score']) && JSON.stringify(sub3th) === JSON.stringify(['Zwangerschap en geboorte', 'Toestand bij verwijzing', 'Advies']) && (await page.locator('#s3 .thompson-table tbody tr').count()) === 9, JSON.stringify({ panelPlace, sub3th }));
+  check('Na kiezen: blauw vlak onder het ABCD-vak (zonder eigen kop of toelichting) met Perinatale asfyxie en Thompson Score (9 onderdelen), kopjes als kaartkop (K4, 17 px)', panelPlace.underDisability && panelPlace.noTitle && panelPlace.notBigger && JSON.stringify(panelPlace.subs) === JSON.stringify(['Perinatale asfyxie', 'Thompson Score']) && JSON.stringify(sub3th) === JSON.stringify(['Zwangerschap en geboorte', 'Toestand bij verwijzing', 'Advies', 'Besluit']) && (await page.locator('#s3 .thompson-table tbody tr').count()) === 9, JSON.stringify({ panelPlace, sub3th }));
   await page.locator('#s3 .asphyxia-criteria').getByRole('checkbox', { name: /Apgarscore op 5 minuten/ }).check();
   check('Perinatale asfyxie: zes criteria direct zichtbaar (geen aparte ja/nee-keuze), aan te vinken', (await page.locator('#s3 fieldset.segmented', { hasText: /perinatale asfyxie/i }).count()) === 0 && (await page.locator('#s3 .asphyxia-criteria input[type=checkbox]').count()) === 6 && (await page.locator('#s3 .asphyxia-criteria input:checked').count()) === 1);
   check('Thompson Score als tabel met ronde keuzerondjes; Therapeutische hypothermie als vierkant vinkje', (await page.locator('#s3 .thompson-table input[type=radio]').count()) === 31 && (await page.locator('#s2 .reason-options .seg').count()) === 0);
@@ -348,7 +357,7 @@ async function basisLayout(page) {
   const editor = page.getByRole('form', { name: 'Nieuw meetmoment' });
   check('Meetmoment: geen veld Fase', (await editor.getByLabel('Fase', { exact: true }).count()) === 0);
   const tabNames = await editor.getByRole('tab').allTextContents();
-  check('Meetmoment: tabbladen Ademhaling, Monitor, Bloedgas, Beleid; Ademhaling eerst', JSON.stringify(tabNames.map((x) => x.replace(/\s*\(ingevuld\)$/, ''))) === JSON.stringify(['Ademhaling', 'Monitor', 'Bloedgas', 'Beleid']) && (await editor.getByRole('tab', { name: /^Ademhaling/ }).getAttribute('aria-selected')) === 'true' && (await editor.getByRole('radio', { name: 'CPAP', exact: true }).count()) === 1);
+  check('Meetmoment: tabbladen Ademhaling, Monitor, Bloedgas (geen Beleid); Ademhaling eerst', JSON.stringify(tabNames.map((x) => x.replace(/\s*\(ingevuld\)$/, ''))) === JSON.stringify(['Ademhaling', 'Monitor', 'Bloedgas']) && (await editor.getByRole('tab', { name: /^Ademhaling/ }).getAttribute('aria-selected')) === 'true' && (await editor.getByRole('radio', { name: 'CPAP', exact: true }).count()) === 1);
   check('Meetmoment: alleen het gekozen tabblad is zichtbaar', (await editor.getByLabel('HF Hartfrequentie', { exact: true }).isVisible()) === false);
   await page.screenshot({ path: `${OUT}/390-meetmoment-ingeklapt.png`, fullPage: false });
   await editor.getByRole('radio', { name: 'CPAP', exact: true }).check();
@@ -369,8 +378,6 @@ async function basisLayout(page) {
   const ed2 = page.getByRole('form', { name: 'Nieuw meetmoment' });
   check('Voorstel: CPAP gekozen en als voorstel gemeld', (await ed2.getByRole('radio', { name: 'CPAP', exact: true }).isChecked()) && (await ed2.getByText(/als voorstel overgenomen/).count()) === 1);
   check('Vorige waarde als hint bij het veld (vorige 7)', (await ed2.locator('.prev-value', { hasText: 'vorige 7' }).count()) >= 1);
-  await tab(ed2, 'Beleid');
-  await ed2.getByLabel('Beleidsaanpassingen', { exact: true }).fill('Surfactant gegeven');
   check('Voorstel: PEEP van CPAP overgenomen', (await (async () => { await tab(ed2, 'Ademhaling'); return ed2.getByLabel('PEEP', { exact: true }).inputValue(); })()) === '7');
   await tab(ed2, 'Monitor');
   check('Geen oude hartfrequentie overgenomen', (await ed2.getByLabel('HF Hartfrequentie', { exact: true }).inputValue()) === '');
@@ -396,16 +403,6 @@ async function basisLayout(page) {
   await dtTime.fill(earlier.slice(11, 16));
   await ed2.getByRole('button', { name: 'Meetmoment opslaan' }).click();
   const times = await page.locator('#s6 .data-table tbody tr:not(.note-row) th').allTextContents();
-  const noteRows = await page.locator('#s6 .data-table tbody tr.note-row').allTextContents();
-  check('Beleidsaanpassing als aparte rij onder hetzelfde meetmoment, zonder het woord in de tabel', noteRows.length === 1 && noteRows[0].trim().endsWith('Surfactant gegeven') && (await page.locator('#s6 .note-row strong').count()) === 0, JSON.stringify(noteRows));
-  const noteAfterFirst = await page.evaluate(() => document.querySelector('#s6 .data-table tbody tr')?.nextElementSibling?.classList.contains('note-row'));
-  check('Beleidsaanpassingenrij staat direct onder het (eerste) meetmoment', noteAfterFirst === true);
-  const noteBg = await page.evaluate(() => {
-    const note = document.querySelector('#s6 .note-row td');
-    const row = note.closest('tr').previousElementSibling.querySelector('td');
-    return [getComputedStyle(row).backgroundColor, getComputedStyle(note).backgroundColor];
-  });
-  check('Beleidsaanpassingenrij heeft dezelfde achtergrond als de regel erboven', noteBg[0] === noteBg[1], noteBg.join(' / '));
   check('Achteraf toegevoegd meetmoment staat chronologisch eerst', times.length === 2 && times[1] === at1, times.join(' | '));
   check('Geen horizontaal scrollen op 390 px (formulier)', await noHorizontalScroll(page));
 
@@ -696,7 +693,7 @@ for (const [w, h] of [
     const labels = [...document.querySelectorAll('#s2 .party-row .field-label')].map((l) => l.textContent);
     return { rows: rows.length, labels, twoCols: getComputedStyle(rows[0]).gridTemplateColumns.split(' ').length === 12, belowFirst: rows[1].getBoundingClientRect().top >= rows[0].getBoundingClientRect().bottom - 1 };
   });
-  check(`${w}px: verwijzer boven ontvanger, direct invulbaar op het 12-koloms grid, zonder Van/Naar of Wijzigen`, partyLayout.rows === 2 && partyLayout.twoCols && partyLayout.belowFirst && (await page.locator('#s2 .party-summary, #s2 legend').count()) === 0 && (await page.locator('#s2').getByRole('button', { name: /wijzigen/ }).count()) === 1, JSON.stringify(partyLayout));
+  check(`${w}px: verwijzer boven ontvanger, direct invulbaar op het 12-koloms grid, zonder Van/Naar of Wijzigen`, partyLayout.rows === 2 && partyLayout.twoCols && partyLayout.belowFirst && (await page.locator('#s2 .party-summary, #s2 .party-rows legend').count()) === 0 && (await page.locator('#s2').getByRole('button', { name: /wijzigen/ }).count()) === 1, JSON.stringify(partyLayout));
   const blw = await basisLayout(page);
   check(`Basisgegevens op ${w} px: 4 kolommen × 2 rijen`, blw.n === 8 && blw.cols === 4 && blw.rows === 2, JSON.stringify(blw));
   await page.screenshot({ path: `${OUT}/${w}-formulier-top.png` });
@@ -744,7 +741,7 @@ for (const [w, h] of [
   const addButtons = await page.evaluate(() =>
     ['s8', 's9', 's10'].map((id) => {
       const sec = document.getElementById(id);
-      const h = sec.querySelector('.section-title').getBoundingClientRect();
+      const h = sec.querySelector('.section-title, .subsection-title').getBoundingClientRect();
       const btn = sec.querySelector('.section-actions .add-button');
       const b = btn.getBoundingClientRect();
       const actions = sec.querySelector('.section-actions').getBoundingClientRect();

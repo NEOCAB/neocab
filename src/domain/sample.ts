@@ -30,6 +30,7 @@ export function sampleTransport(timeZone = DEFAULT_TIME_ZONE): Transport {
       receivingDepartment: '',
       reason: 'Toenemende zuurstofbehoefte en apneus ondanks CPAP. (Fictieve voorbeeldgegevens.)',
       therapeuticHypothermia: false,
+      urgency: 'hoog',
     },
     birth: {
       maternalHistory: 'G2P1, zwangerschap ongecompliceerd tot 33 weken. Spontane weeën. (Fictief.)',
@@ -58,8 +59,9 @@ export function sampleTransport(timeZone = DEFAULT_TIME_ZONE): Transport {
       advice: 'CPAP ophogen, bloedgas herhalen.',
       thompson: { at: null, scores: emptyThompson() },
       asphyxia: { criteria: [] },
+      decision: { dutyNeonatologist: '', dutyResident: '', outcome: '', note: '', discuss: false, placenta: false, xrayBurn: false, maternalCrossmatch: false, adviceUnderstood: '' },
     },
-    dispatch: { ambulanceCalledAt: at('2026-10-09T22:20'), departedWithAmbulanceAt: at('2026-10-09T22:35') },
+    dispatch: { ambulanceCalledAt: at('2026-10-09T22:20'), departedWithAmbulanceAt: at('2026-10-09T22:35'), teamDoctor: '', nurse1: '', nurse2: '' },
     teamAssessment: {
       arrivedAt: at('2026-10-09T23:05'),
       notes: {

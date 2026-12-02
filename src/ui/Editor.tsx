@@ -18,6 +18,7 @@ import {
   TeamAssessmentSection,
   type Update,
 } from './sections/BasicSections';
+import { Section } from './fields';
 import { TimelineSection } from './sections/Timeline';
 import { MedicationsSection } from './sections/Medications';
 import { InfusionsSection } from './sections/Infusions';
@@ -27,7 +28,7 @@ import { LinesSection } from './sections/Lines';
 export const PHASES = [
   { title: 'Verwijzing', sections: [{ id: 's1', label: 'Basisgegevens kind' }, { id: 's2', label: 'Herkomst en bestemming' }, { id: 's3', label: 'Verwijzing' }] },
   { title: 'Transportteam', sections: [{ id: 'sdispatch', label: 'Dispatch' }, { id: 's5', label: 'Stabilisatie' }, { id: 's6', label: 'Tijdlijn' }] },
-  { title: 'Behandeling', sections: [{ id: 's10', label: 'Ingebrachte materialen' }, { id: 's8', label: 'Medicatie' }, { id: 's9', label: 'Infusen' }] },
+  { title: 'Behandeling', sections: [{ id: 's10', label: 'Ingebrachte materialen' }, { id: 'smed', label: 'Medicatie en infusen' }] },
   { title: 'Afronding', sections: [{ id: 's12', label: 'Gezin' }, { id: 's13', label: 'Checklist voor vertrek' }, { id: 's14', label: 'Transport' }] },
 ];
 export const SECTIONS = PHASES.flatMap((p) => p.sections);
@@ -325,8 +326,10 @@ export function Editor({ initial, repo, onExit, onReport }: { initial: Transport
           <TeamAssessmentSection {...props} />
           <TimelineSection {...props} />
           <LinesSection {...props} />
-          <MedicationsSection {...props} />
-          <InfusionsSection {...props} />
+          <Section id="smed" title="Medicatie en infusen">
+            <MedicationsSection {...props} />
+            <InfusionsSection {...props} />
+          </Section>
           <ParentsSection {...props} />
           <ChecklistSection {...props} />
           <ClosureSection {...props} />

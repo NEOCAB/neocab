@@ -127,7 +127,7 @@ De vormgeving volgt de aangeleverde huisstijlrichtlijn, zonder logo, monogram of
 
 ## Uitgevoerde controles
 
-Unit-tests (`npm test`, 84 tests):
+Unit-tests (`npm test`, 85 tests):
 
 - tijdlijn als één tabel: één rij per meetmoment, chronologisch, zonder #/fase/tube, bloedgastype A/V/C, lege kolommen weggelaten;
 - beleidsaanpassingen als aparte rij bij hetzelfde meetmoment (tabel en e-mailtekst), niet overgenomen in een nieuw meetmoment, aangevuld bij oude concepten;
@@ -144,7 +144,7 @@ Unit-tests (`npm test`, 84 tests):
 - conceptopslag, hervatten, verwijderen, aanvullen van ontbrekende velden;
 - volledige e-mailtekst en meerpagina-A4-pdf met 63 meetmomenten en lange vrije tekst; alleen instellingen van de actuele modaliteit in de export; “onbekend” en lege waarden correct.
 
-Interfacecontrole (`npm run ui-check`, 234 controles in Chromium): invoerscenario op 390 px (verwijderde velden en onbekend-knoppen, amenorroeduur en gecorrigeerde leeftijd, volgorde sectie 2, contactgegevens ouders in sectie 12, validatieberichten, meetmomenten met modaliteitswissel, achteraf toegevoegd meetmoment, infuus starten/wijzigen, telefoonnummers ouders), herladen met behoud van gegevens en tijden, toetsenbordvolgorde, labels op alle invoervelden, geen horizontaal scrollen van het formulier op 390/768/1024 px, tijdlijn als één tabel met één rij per meetmoment, tubegegevens die op het tijdstip golden in het bewerkformulier, pdf-download en afdrukweergave. Screenshots en pdf's zijn handmatig bekeken.
+Interfacecontrole (`npm run ui-check`, 237 controles in Chromium): invoerscenario op 390 px (verwijderde velden en onbekend-knoppen, amenorroeduur en gecorrigeerde leeftijd, volgorde sectie 2, contactgegevens ouders in sectie 12, validatieberichten, meetmomenten met modaliteitswissel, achteraf toegevoegd meetmoment, infuus starten/wijzigen, telefoonnummers ouders), herladen met behoud van gegevens en tijden, toetsenbordvolgorde, labels op alle invoervelden, geen horizontaal scrollen van het formulier op 390/768/1024 px, tijdlijn als één tabel met één rij per meetmoment, tubegegevens die op het tijdstip golden in het bewerkformulier, pdf-download en afdrukweergave. Screenshots en pdf's zijn handmatig bekeken.
 
 Niet getest op een fysieke iPhone/iPad of in Safari; de datum-/tijdkiezers zien er per browser en systeemtaal anders uit.
 
@@ -271,6 +271,10 @@ Metatekst (intro, hint, eenheid) is 13 px, 400, grijs. Drie tekstkleuren: waarde
 ## ABCD-blok (één tekstvak)
 
 In *Toestand bij verwijzing* en in *Stabilisatie* staat één tekstvak met de negen letters al ingevuld ("A Airway: ", "B Breathing: ", …). Je typt achter de letter; meerdere regels per letter mogen. Per letter wordt de tekst apart bewaard (`src/domain/abcdText.ts`), zodat verslag, pdf en brief ongewijzigd blijven. Het hypothermiepaneel (verwijzing) en *Laatste voeding* (stabilisatie) staan onder het tekstvak.
+
+## Aanmelding en besluit
+
+Op basis van de vergelijking met een ziekenhuisformulier zijn toegevoegd: *Urgentie* (hoog/laag) bij Herkomst en bestemming; bij Verwijzing *DD neonatoloog/fellow* en *DD arts-assistent/PA*, vier afspraakvinkjes (bespreken, placenta meenemen voor PA, röntgenfoto's branden, kruisbloed van moeder), *Heeft de verwijzer de aanbevelingen begrepen?* en *Besluit tot transport* (transport, geen transport met reden, naar ander centrum, geweigerd wegens bedden); bij Dispatch het transportteam (arts/PA, verpleegkundige 1 en 2). Alles staat ook in het verslag. Medicatie en Infusen staan samen in één sectie met twee onderdelen. Het tabblad Beleid in het meetmoment is vervallen; bestaande beleidsaanpassingen blijven in verslag en pdf staan. Bewust niet overgenomen: lab/röntgen voor transport, handelingen voor transport, reanimatieblok.
 
 ## Checklist voor vertrek
 

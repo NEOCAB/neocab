@@ -6,6 +6,8 @@ import { abcdToText, textToAbcd } from '../../domain/abcdText';
 import {
   CHECKLIST_LABELS,
   CORTICO_OPTIONS,
+  DECISION_OPTIONS,
+  URGENCY_OPTIONS,
   VITAMIN_K_OPTIONS,
   YES_NO_UNKNOWN_OPTIONS,
 } from '../../domain/labels';
@@ -124,6 +126,7 @@ export function ReferralSection({ t, update }: SectionProps) {
           <TextField label="Ontvangende afdeling" value={r.receivingDepartment} onChange={(v) => set('receivingDepartment', v)} />
         </div>
       </div>
+      <Segmented legend="Urgentie" value={r.urgency} onChange={(v) => set('urgency', v)} options={URGENCY_OPTIONS} />
       <h3 className="subsection-title">Reden van overplaatsing</h3>
       {/* Vaste reden; bij therapeutische hypothermie verschijnen bij Verwijzing (onder Disability) asfyxie en Thompsonscore. */}
       <div className="reason-options">
@@ -312,8 +315,14 @@ function ThompsonFields({ value, onChange }: { value: ThompsonScore; onChange: (
 export function ReferralInfoSection(props: SectionProps) {
   const { t, update } = props;
   const rc = t.referralCondition;
+  const d = rc.decision;
+  const setDecision = (patch: Partial<typeof d>) => update((x) => ({ ...x, referralCondition: { ...x.referralCondition, decision: { ...x.referralCondition.decision, ...patch } } }));
   return (
     <Section id="s3" title="Verwijzing">
+      <div className="grid">
+        <TextField label="DD neonatoloog/fellow" value={d.dutyNeonatologist} onChange={(v) => setDecision({ dutyNeonatologist: v })} />
+        <TextField label="DD arts-assistent/PA" value={d.dutyResident} onChange={(v) => setDecision({ dutyResident: v })} />
+      </div>
       <BirthFields {...props} />
       <h3 className="subsection-title">Toestand bij verwijzing</h3>
       <AbcdFields
@@ -331,6 +340,20 @@ export function ReferralInfoSection(props: SectionProps) {
       />
       <h3 className="subsection-title">Advies</h3>
       <TextArea label="Advies bij verwijzing" value={rc.advice} onChange={(v) => update((x) => ({ ...x, referralCondition: { ...x.referralCondition, advice: v } }))} />
+      <div className="decision-checks">
+        {([['discuss', 'Bespreken'], ['placenta', 'Placenta meenemen voor PA'], ['xrayBurn', 'Röntgenfoto’s branden'], ['maternalCrossmatch', 'Kruisbloed van moeder']] as const).map(([k, label]) => (
+          <label key={k} className="check-setting">
+            <input type="checkbox" checked={d[k]} onChange={(e) => setDecision({ [k]: e.target.checked })} />
+            <span>{label}</span>
+          </label>
+        ))}
+      </div>
+      <Segmented legend="Heeft de verwijzer de aanbevelingen begrepen?" value={d.adviceUnderstood} onChange={(v) => setDecision({ adviceUnderstood: v })} options={YES_NO_UNKNOWN_OPTIONS} />
+      <h3 className="subsection-title">Besluit</h3>
+      <Segmented legend="Besluit tot transport" value={d.outcome} onChange={(v) => setDecision({ outcome: v })} options={DECISION_OPTIONS} />
+      {(d.outcome === 'geen_transport' || d.outcome === 'ander_centrum') && (
+        <TextField label={d.outcome === 'geen_transport' ? 'Geen transport omdat…' : 'Transport naar centrum'} value={d.note} onChange={(v) => setDecision({ note: v })} />
+      )}
     </Section>
   );
 }
@@ -344,6 +367,12 @@ export function DispatchSection({ t, update }: SectionProps) {
       <div className="grid">
         <TimepointField label="Ambulance gebeld" value={d.ambulanceCalledAt} onChange={(v) => set('ambulanceCalledAt', v)} />
         <TimepointField label="Vertrek team" value={d.departedWithAmbulanceAt} onChange={(v) => set('departedWithAmbulanceAt', v)} />
+      </div>
+      <h3 className="subsection-title">Transportteam</h3>
+      <div className="grid">
+        <TextField label="Arts/PA" value={d.teamDoctor} onChange={(v) => set('teamDoctor', v)} />
+        <TextField label="Verpleegkundige 1" value={d.nurse1} onChange={(v) => set('nurse1', v)} />
+        <TextField label="Verpleegkundige 2" value={d.nurse2} onChange={(v) => set('nurse2', v)} />
       </div>
     </Section>
   );

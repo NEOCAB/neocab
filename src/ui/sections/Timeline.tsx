@@ -8,7 +8,7 @@ import { sortedMeasurements, tubeAt, upsertMeasurement } from '../../domain/time
 import { timelineReportTable, tubeSummary } from '../../report/buildReport';
 import { DataTable, TimeStamp } from '../DataTable';
 import { OI_FORMULA, formatOi, oxygenationIndex } from '../../domain/oi';
-import { DateTimeField, NumberField, Section, Segmented, TextArea } from '../fields';
+import { DateTimeField, NumberField, Section, Segmented } from '../fields';
 import { AddIcon, EditIcon, ViewIcon } from '../icons';
 import { TimelineCharts } from '../TimelineCharts';
 import { formatNum, formatNumber } from '../../domain/num';
@@ -57,12 +57,11 @@ function ModePicker({ value, onChange }: { value: RespMode | ''; onChange: (m: R
   );
 }
 
-type TabId = 'adem' | 'monitor' | 'gas' | 'beleid';
+type TabId = 'adem' | 'monitor' | 'gas';
 const TABS: { id: TabId; label: string }[] = [
   { id: 'adem', label: 'Ademhaling' },
   { id: 'monitor', label: 'Monitor' },
   { id: 'gas', label: 'Bloedgas' },
-  { id: 'beleid', label: 'Beleid' },
 ];
 
 function MeasurementEditor({
@@ -119,7 +118,6 @@ function MeasurementEditor({
     adem: !!mode && (mode === 'geen' || Object.values(settings).some((v) => v !== null && v !== undefined)),
     monitor: Object.values(draft.monitor).some((v) => v !== null),
     gas: draft.gas.type !== '' || Object.values(draft.gas.values).some((v) => v !== null),
-    beleid: (draft.policyChanges ?? '').trim() !== '',
   };
   return (
     <form
@@ -235,15 +233,11 @@ function MeasurementEditor({
         <OiLine m={draft} />
       </div>
 
-      <div role="tabpanel" id="mp-beleid" aria-labelledby="mt-beleid" hidden={tab !== 'beleid'} className="tab-panel">
-        <TextArea label="Beleidsaanpassingen" value={draft.policyChanges ?? ''} onChange={(v) => setDraft({ ...draft, policyChanges: v })} rows={3} className="policy-field" />
-      </div>
-
       <div className="editor-actions">
         <button type="submit" className="primary">
           Meetmoment opslaan
         </button>
-        {tab !== 'beleid' && (
+        {tab !== 'gas' && (
           <button type="button" className="secondary next-tab" onClick={() => setTab(TABS[TABS.findIndex((x) => x.id === tab) + 1].id)}>
             Volgende ›
           </button>

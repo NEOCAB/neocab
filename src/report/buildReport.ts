@@ -6,6 +6,8 @@ import {
   LINE_TYPE_LABELS,
   TUBE_ROUTE_OPTIONS,
   VITAMIN_K_OPTIONS,
+  DECISION_OPTIONS,
+  URGENCY_OPTIONS,
   YES_NO_UNKNOWN_OPTIONS,
   optionLabel,
   tubeDepthLabel,
@@ -174,6 +176,7 @@ export function buildReport(t: Transport, timeZone: string = DEFAULT_TIME_ZONE, 
       .kv('Telefoonnummer verwijzer', r.referrerPhone)
       .kv('Ontvangende afdeling', r.receivingDepartment)
       .kv('Ontvangend ziekenhuis', r.receivingHospital)
+      .kv('Urgentie', optionLabel(URGENCY_OPTIONS, r.urgency))
       .para('Reden van overplaatsing', [r.therapeuticHypothermia ? 'Therapeutische hypothermie' : '', r.reason.trim()].filter(Boolean).join('\n'));
     sections.push({ title: 'Herkomst en bestemming', blocks: [{ rows: b.orEmpty() }] });
   }
@@ -196,6 +199,11 @@ export function buildReport(t: Transport, timeZone: string = DEFAULT_TIME_ZONE, 
     // Advies is optioneel: het blok verschijnt alleen als er advies is ingevuld.
     const advice = new RowBuilder();
     advice.para('Advies bij verwijzing', t.referralCondition.advice);
+    const dec = t.referralCondition.decision;
+    const todo = [dec.discuss && 'Bespreken', dec.placenta && 'Placenta meenemen voor PA', dec.xrayBurn && 'Röntgenfoto’s branden', dec.maternalCrossmatch && 'Kruisbloed van moeder'].filter(Boolean).join(', ');
+    advice.kv('Afspraken', todo).kv('Aanbevelingen begrepen door verwijzer', optionLabel(YES_NO_UNKNOWN_OPTIONS, dec.adviceUnderstood));
+    const decision = new RowBuilder();
+    decision.kv('DD neonatoloog/fellow', dec.dutyNeonatologist).kv('DD arts-assistent/PA', dec.dutyResident).kv('Besluit tot transport', optionLabel(DECISION_OPTIONS, dec.outcome)).para(dec.outcome === 'geen_transport' ? 'Geen transport omdat' : dec.outcome === 'ander_centrum' ? 'Transport naar centrum' : undefined, dec.note);
     sections.push({
       title: 'Verwijzing',
       blocks: [
@@ -204,6 +212,7 @@ export function buildReport(t: Transport, timeZone: string = DEFAULT_TIME_ZONE, 
         ...(t.referral.therapeuticHypothermia ? [{ title: 'Perinatale asfyxie', rows: asphyxiaRows(t.referralCondition.asphyxia) }] : []),
         ...(t.referral.therapeuticHypothermia ? [{ title: 'Thompson Score', rows: thompsonRows(t.referralCondition.thompson, fi) }] : []),
         ...(advice.rows.length ? [{ title: 'Advies', rows: advice.rows }] : []),
+        ...(decision.rows.length ? [{ title: 'Besluit', rows: decision.rows }] : []),
       ],
     });
   }
@@ -211,6 +220,7 @@ export function buildReport(t: Transport, timeZone: string = DEFAULT_TIME_ZONE, 
   // Dispatch
   {
     const b = new RowBuilder();
+    b.kv('Arts/PA', t.dispatch.teamDoctor).kv('Verpleegkundige 1', t.dispatch.nurse1).kv('Verpleegkundige 2', t.dispatch.nurse2);
     b.kv('Ambulance gebeld', fi(t.dispatch.ambulanceCalledAt)).kv('Vertrek team', fi(t.dispatch.departedWithAmbulanceAt)).kv('Aankomst bij kind', fi(t.teamAssessment.arrivedAt));
     sections.push({ title: 'Dispatch', blocks: [{ rows: b.orEmpty() }] });
   }

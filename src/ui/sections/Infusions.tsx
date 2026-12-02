@@ -5,7 +5,7 @@ import { formatNum } from '../../domain/num';
 import { formatInstant, nowInstant } from '../../domain/time';
 import { sortedRates } from '../../domain/timeline';
 import { EditIcon } from '../icons';
-import { AddButton, DateTimeField, IconButton, NumberField, Section, TextField } from '../fields';
+import { AddButton, DateTimeField, IconButton, NumberField, SubSection, TextField } from '../fields';
 import { useTimeZone } from '../context';
 import { useConfirm } from '../confirm';
 import { infusionTable } from '../../report/buildReport';
@@ -202,7 +202,7 @@ export function InfusionsSection({ t, update }: SectionProps) {
   const { table, rows } = infusionTable(t.infusions, tz);
   const open = t.infusions.find((i) => i.id === openId) ?? null;
   return (
-    <Section
+    <SubSection
       id="s9"
       title="Infusen"
       actions={
@@ -261,6 +261,6 @@ export function InfusionsSection({ t, update }: SectionProps) {
           )}
         />
       )}
-    </Section>
+    </SubSection>
   );
 }

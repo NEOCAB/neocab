@@ -6,7 +6,7 @@ import { formatInstant } from '../../domain/time';
 import { medicationTable } from '../../report/buildReport';
 import { DataTable, TimeStamp } from '../DataTable';
 import { EditIcon } from '../icons';
-import { AddButton, DateTimeField, NumberField, Section, SelectField, TextField } from '../fields';
+import { AddButton, DateTimeField, NumberField, SubSection, SelectField, TextField } from '../fields';
 import { useSettings } from '../context';
 import { useConfirm } from '../confirm';
 import type { SectionProps } from './BasicSections';
@@ -78,7 +78,7 @@ export function MedicationsSection({ t, update }: SectionProps) {
   };
 
   return (
-    <Section
+    <SubSection
       id="s8"
       title="Medicatie"
       actions={
@@ -117,6 +117,6 @@ export function MedicationsSection({ t, update }: SectionProps) {
           )}
         />
       )}
-    </Section>
+    </SubSection>
   );
 }

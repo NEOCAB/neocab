@@ -38,6 +38,7 @@ const BY_ID: Record<string, string> = {
   sdispatch: prep(ambulance),
   s5: prep(stethoscope),
   s6: prep(timeline),
+  smed: prep(medication),
   s8: prep(medication),
   s9: prep(vaccines),
   s10: prep(ventilator),
