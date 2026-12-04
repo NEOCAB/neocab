@@ -256,6 +256,14 @@ async function basisLayout(page) {
   await page.waitForSelector('#s3');
   check('ABCD: ingevulde tekst blijft na heropenen staan en de letters blijven erin', (await page.locator('#s3 .abcd textarea').inputValue()).includes('A Airway: vrij, geen stridor') && (await page.locator('#s5 .abcd textarea').inputValue()).includes('I Infection:'));
   check('Verwijzing: DD-artsen en besluit met vier uitkomsten', (await page.locator('#s3').getByLabel('DD neonatoloog/fellow').count()) === 1 && (await page.locator('#s3').getByRole('radio', { name: /Heeft de verwijzer/ }).count()) === 0 && (await page.locator('#s3 fieldset', { hasText: 'Besluit tot transport' }).getByRole('radio').count()) === 4);
+  const dd = await page.evaluate(() => {
+    const a = document.querySelector('#s3 input[id]');
+    const f = [...document.querySelectorAll('#s3 label')].filter((l) => /^DD /.test(l.textContent ?? '')).map((l) => l.control).filter(Boolean);
+    const [x, y] = f.map((i) => i.getBoundingClientRect());
+    const ch = parseFloat(getComputedStyle(f[0]).fontSize) * 0.6 * 12;
+    return { n: f.length, sameRow: Math.abs(x.top - y.top) < 4, wide: x.width >= ch + 16 && y.width >= ch + 16, w: Math.round(Math.min(x.width, y.width)), a: !!a };
+  });
+  check('DD-velden naast elkaar (ook op telefoon), elk breed genoeg voor minimaal 12 tekens', dd.n === 2 && dd.sameRow && dd.wide, JSON.stringify(dd));
   check('Besluit: tekstveld alleen bij geen transport of ander centrum', (await page.locator('#s3').getByLabel('Geen transport omdat…').count()) === 0);
   await page.locator('#s3').getByRole('radio', { name: 'Geen transport', exact: true }).check();
   check('Besluit "Geen transport" toont het veld "Geen transport omdat…"', (await page.locator('#s3').getByLabel('Geen transport omdat…').count()) === 1);

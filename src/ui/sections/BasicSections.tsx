@@ -317,7 +317,7 @@ export function ReferralInfoSection(props: SectionProps) {
   const setDecision = (patch: Partial<typeof d>) => update((x) => ({ ...x, referralCondition: { ...x.referralCondition, decision: { ...x.referralCondition.decision, ...patch } } }));
   return (
     <Section id="s3" title="Verwijzing">
-      <div className="grid">
+      <div className="grid two phones">
         <TextField label="DD neonatoloog/fellow" value={d.dutyNeonatologist} onChange={(v) => setDecision({ dutyNeonatologist: v })} />
         <TextField label="DD arts-assistent/PA" value={d.dutyResident} onChange={(v) => setDecision({ dutyResident: v })} />
       </div>
