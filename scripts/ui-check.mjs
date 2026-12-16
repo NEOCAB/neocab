@@ -265,6 +265,8 @@ async function basisLayout(page) {
   });
   check('DD-velden naast elkaar (ook op telefoon), elk breed genoeg voor minimaal 12 tekens', dd.n === 2 && dd.sameRow && dd.wide, JSON.stringify(dd));
   check('Dispatch: transportteam met twee velden (arts/PA en verpleegkundige)', (await page.locator('#sdispatch').getByLabel('Arts/PA').count()) === 1 && (await page.locator('#sdispatch').getByLabel('Verpleegkundige', { exact: true }).count()) === 1 && (await page.locator('#sdispatch').getByLabel('Verpleegkundige 2').count()) === 0);
+  const nowBtn = await page.evaluate(() => { const b = document.querySelector('.timeline-now'); const i = b.querySelector('svg').getBoundingClientRect(); const r = document.createRange(); r.selectNodeContents(b.lastChild); const t = r.getBoundingClientRect(); return { flex: getComputedStyle(b).display === 'flex', same: Math.abs(i.top + i.height / 2 - (t.top + t.height / 2)) < 2, gap: Math.round(t.left - i.right) }; });
+  check('Knop Meetmoment: icoon en tekst op één lijn met ruimte ertussen', nowBtn.flex && nowBtn.same && nowBtn.gap >= 4, JSON.stringify(nowBtn));
   check('Medicatie en infusen: één sectie met één tabel', (await page.locator('#smed h2').count()) === 1 && (await page.locator('#smed .data-table').count()) <= 1);
   const sub3 = await page.locator('#s3 h3.subsection-title').allTextContents();
   check('Verwijzing bevat Zwangerschap en geboorte, Toestand bij verwijzing en Advies (zonder "(optioneel)")', JSON.stringify(sub3) === JSON.stringify(['Zwangerschap en geboorte', 'Toestand bij verwijzing', 'Advies']) && (await page.locator('#s3').getByLabel('Advies bij verwijzing', { exact: true }).count()) === 1 && (await page.locator('#s4').count()) === 0, sub3.join(' | '));
