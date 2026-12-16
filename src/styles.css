@@ -46,6 +46,8 @@
 body {
   margin: 0;
   background: var(--bg);
+  /* Expliciet: in een omgeving die zelf body{color:#000} zet (zoals het artifact) wordt tekst zonder eigen kleur anders zwart op donker. */
+  color: var(--text);
   overflow-x: hidden;
 }
 
@@ -4308,4 +4310,9 @@ article.card > .card-head strong,
 .abcd-single textarea {
   font-family: inherit;
   line-height: 1.6;
+}
+
+/* Belknop op één lijn met het invoerveld (veld heeft 16px ruimte eronder) */
+.phone-row > .call-button {
+  margin-bottom: 16px;
 }

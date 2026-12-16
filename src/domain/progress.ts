@@ -20,11 +20,11 @@ export function sectionFilled(t: Transport, id: string): boolean {
       return text(r.referringHospital, r.referringDepartment, r.referrerName, r.referrerPhone, r.receivingHospital, r.receivingDepartment, r.reason) || r.therapeuticHypothermia;
     case 's3':
       return (
-        text(b.maternalHistory, b.antenatalCorticosteroids, b.antenatalMagnesium, b.resuscitation, b.vitaminK, rc.advice, rc.decision.outcome, rc.decision.dutyNeonatologist, rc.decision.dutyResident, rc.decision.note, rc.decision.adviceUnderstood, ...Object.values(rc.notes)) ||
+        text(b.maternalHistory, b.antenatalCorticosteroids, b.antenatalMagnesium, b.resuscitation, b.vitaminK, rc.advice, rc.decision.dutyNeonatologist, rc.decision.dutyResident, ...Object.values(rc.notes)) ||
         num(b.apgar1, b.apgar5, b.apgar10, b.cordArterial.ph, b.cordArterial.be, b.cordArterial.lactate, b.cordVenous.ph, b.cordVenous.be, b.cordVenous.lactate)
       );
     case 'sdispatch':
-      return text(t.dispatch.ambulanceCalledAt, t.dispatch.departedWithAmbulanceAt, a.arrivedAt, t.dispatch.teamDoctor, t.dispatch.nurse1, t.dispatch.nurse2);
+      return text(t.dispatch.ambulanceCalledAt, t.dispatch.departedWithAmbulanceAt, a.arrivedAt, t.dispatch.teamDoctor, t.dispatch.nurse1);
     case 's5':
       return text(a.workingDiagnosis, a.stabilisationPlan, a.lastFeedAt, ...Object.values(a.notes));
     case 's6':

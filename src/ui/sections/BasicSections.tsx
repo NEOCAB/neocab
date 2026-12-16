@@ -6,7 +6,6 @@ import { abcdToText, textToAbcd } from '../../domain/abcdText';
 import {
   CHECKLIST_LABELS,
   CORTICO_OPTIONS,
-  DECISION_OPTIONS,
   VITAMIN_K_OPTIONS,
   YES_NO_UNKNOWN_OPTIONS,
 } from '../../domain/labels';
@@ -338,12 +337,6 @@ export function ReferralInfoSection(props: SectionProps) {
       />
       <h3 className="subsection-title">Advies</h3>
       <TextArea label="Advies bij verwijzing" value={rc.advice} onChange={(v) => update((x) => ({ ...x, referralCondition: { ...x.referralCondition, advice: v } }))} />
-      <Segmented legend="Heeft de verwijzer de aanbevelingen begrepen?" value={d.adviceUnderstood} onChange={(v) => setDecision({ adviceUnderstood: v })} options={YES_NO_UNKNOWN_OPTIONS} />
-      <h3 className="subsection-title">Besluit</h3>
-      <Segmented legend="Besluit tot transport" value={d.outcome} onChange={(v) => setDecision({ outcome: v })} options={DECISION_OPTIONS} />
-      {(d.outcome === 'geen_transport' || d.outcome === 'ander_centrum') && (
-        <TextField label={d.outcome === 'geen_transport' ? 'Geen transport omdat…' : 'Transport naar centrum'} value={d.note} onChange={(v) => setDecision({ note: v })} />
-      )}
     </Section>
   );
 }
@@ -361,8 +354,7 @@ export function DispatchSection({ t, update }: SectionProps) {
       <h3 className="subsection-title">Transportteam</h3>
       <div className="grid">
         <TextField label="Arts/PA" value={d.teamDoctor} onChange={(v) => set('teamDoctor', v)} />
-        <TextField label="Verpleegkundige 1" value={d.nurse1} onChange={(v) => set('nurse1', v)} />
-        <TextField label="Verpleegkundige 2" value={d.nurse2} onChange={(v) => set('nurse2', v)} />
+        <TextField label="Verpleegkundige" value={d.nurse1} onChange={(v) => set('nurse1', v)} />
       </div>
     </Section>
   );

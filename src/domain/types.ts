@@ -49,7 +49,6 @@ export interface Child {
   currentWeightGram: Num;
 }
 
-export type TransportDecision = '' | 'transport' | 'geen_transport' | 'ander_centrum' | 'geweigerd';
 
 export interface Referral {
   referredAt: Instant;
@@ -93,14 +92,10 @@ export interface Asphyxia {
   criteria: AsphyxiaCriterion[];
 }
 
-/** Besluit bij de aanmelding: dienstdoende artsen, uitkomst en afspraken met de verwijzer. */
+/** Dienstdoende artsen bij de aanmelding. */
 export interface Decision {
   dutyNeonatologist: string;
   dutyResident: string;
-  outcome: TransportDecision;
-  /** Toelichting: reden van geen transport, of het andere centrum. */
-  note: string;
-  adviceUnderstood: YesNoUnknown;
 }
 
 export interface ReferralCondition {
@@ -119,7 +114,6 @@ export interface Dispatch {
   departedWithAmbulanceAt: Instant;
   teamDoctor: string;
   nurse1: string;
-  nurse2: string;
 }
 
 export interface TeamAssessment {

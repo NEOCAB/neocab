@@ -255,7 +255,7 @@ async function basisLayout(page) {
   await page.getByRole('button', { name: 'Hervatten' }).first().click();
   await page.waitForSelector('#s3');
   check('ABCD: ingevulde tekst blijft na heropenen staan en de letters blijven erin', (await page.locator('#s3 .abcd textarea').inputValue()).includes('A Airway: vrij, geen stridor') && (await page.locator('#s5 .abcd textarea').inputValue()).includes('I Infection:'));
-  check('Verwijzing: DD-artsen en besluit met vier uitkomsten', (await page.locator('#s3').getByLabel('DD neonatoloog/fellow').count()) === 1 && (await page.locator('#s3').getByRole('radio', { name: /Heeft de verwijzer/ }).count()) === 0 && (await page.locator('#s3 fieldset', { hasText: 'Besluit tot transport' }).getByRole('radio').count()) === 4);
+  check('Verwijzing: DD-artsen, geen besluit en geen begrepen-vraag', (await page.locator('#s3').getByLabel('DD neonatoloog/fellow').count()) === 1 && (await page.locator('#s3').getByRole('radio', { name: /Heeft de verwijzer/ }).count()) === 0 && (await page.locator('#s3 fieldset', { hasText: 'Besluit tot transport' }).count()) === 0);
   const dd = await page.evaluate(() => {
     const a = document.querySelector('#s3 input[id]');
     const f = [...document.querySelectorAll('#s3 label')].filter((l) => /^DD /.test(l.textContent ?? '')).map((l) => l.control).filter(Boolean);
@@ -264,14 +264,10 @@ async function basisLayout(page) {
     return { n: f.length, sameRow: Math.abs(x.top - y.top) < 4, wide: x.width >= ch + 16 && y.width >= ch + 16, w: Math.round(Math.min(x.width, y.width)), a: !!a };
   });
   check('DD-velden naast elkaar (ook op telefoon), elk breed genoeg voor minimaal 12 tekens', dd.n === 2 && dd.sameRow && dd.wide, JSON.stringify(dd));
-  check('Besluit: tekstveld alleen bij geen transport of ander centrum', (await page.locator('#s3').getByLabel('Geen transport omdat…').count()) === 0);
-  await page.locator('#s3').getByRole('radio', { name: 'Geen transport', exact: true }).check();
-  check('Besluit "Geen transport" toont het veld "Geen transport omdat…"', (await page.locator('#s3').getByLabel('Geen transport omdat…').count()) === 1);
-  await page.locator('#s3').getByRole('radio', { name: 'Transport', exact: true }).check();
-  check('Dispatch: transportteam met drie velden', (await page.locator('#sdispatch').getByLabel('Arts/PA').count()) === 1 && (await page.locator('#sdispatch').getByLabel('Verpleegkundige 1').count()) === 1 && (await page.locator('#sdispatch').getByLabel('Verpleegkundige 2').count()) === 1);
+  check('Dispatch: transportteam met twee velden (arts/PA en verpleegkundige)', (await page.locator('#sdispatch').getByLabel('Arts/PA').count()) === 1 && (await page.locator('#sdispatch').getByLabel('Verpleegkundige', { exact: true }).count()) === 1 && (await page.locator('#sdispatch').getByLabel('Verpleegkundige 2').count()) === 0);
   check('Medicatie en infusen: één sectie met één tabel', (await page.locator('#smed h2').count()) === 1 && (await page.locator('#smed .data-table').count()) <= 1);
   const sub3 = await page.locator('#s3 h3.subsection-title').allTextContents();
-  check('Verwijzing bevat Zwangerschap en geboorte, Toestand bij verwijzing en Advies (zonder "(optioneel)")', JSON.stringify(sub3) === JSON.stringify(['Zwangerschap en geboorte', 'Toestand bij verwijzing', 'Advies', 'Besluit']) && (await page.locator('#s3').getByLabel('Advies bij verwijzing', { exact: true }).count()) === 1 && (await page.locator('#s4').count()) === 0, sub3.join(' | '));
+  check('Verwijzing bevat Zwangerschap en geboorte, Toestand bij verwijzing en Advies (zonder "(optioneel)")', JSON.stringify(sub3) === JSON.stringify(['Zwangerschap en geboorte', 'Toestand bij verwijzing', 'Advies']) && (await page.locator('#s3').getByLabel('Advies bij verwijzing', { exact: true }).count()) === 1 && (await page.locator('#s4').count()) === 0, sub3.join(' | '));
   // Therapeutische hypothermie als reden van overplaatsing: Thompson Score bij Verwijzing.
   const th = page.locator('#s2').getByRole('checkbox', { name: 'Therapeutische hypothermie' });
   check('Reden van overplaatsing: optie Therapeutische hypothermie, standaard uit; geen Thompson Score', (await th.count()) === 1 && !(await th.isChecked()) && (await page.locator('#s3 .thompson').count()) === 0);
@@ -285,7 +281,7 @@ async function basisLayout(page) {
     const labelSize = parseFloat(getComputedStyle(prev.querySelector('.field-label')).fontSize);
     return { underDisability: !!prev && !!prev.querySelector('textarea'), subs: [...(panel?.querySelectorAll('h4') ?? [])].map((h) => h.textContent), noTitle: !panel.querySelector('h3, .hypothermia-note'), notBigger: sizes.every((x) => x === 17) };
   });
-  check('Na kiezen: blauw vlak onder het ABCD-vak (zonder eigen kop of toelichting) met Perinatale asfyxie en Thompson Score (9 onderdelen), kopjes als kaartkop (K4, 17 px)', panelPlace.underDisability && panelPlace.noTitle && panelPlace.notBigger && JSON.stringify(panelPlace.subs) === JSON.stringify(['Perinatale asfyxie', 'Thompson Score']) && JSON.stringify(sub3th) === JSON.stringify(['Zwangerschap en geboorte', 'Toestand bij verwijzing', 'Advies', 'Besluit']) && (await page.locator('#s3 .thompson-table tbody tr').count()) === 9, JSON.stringify({ panelPlace, sub3th }));
+  check('Na kiezen: blauw vlak onder het ABCD-vak (zonder eigen kop of toelichting) met Perinatale asfyxie en Thompson Score (9 onderdelen), kopjes als kaartkop (K4, 17 px)', panelPlace.underDisability && panelPlace.noTitle && panelPlace.notBigger && JSON.stringify(panelPlace.subs) === JSON.stringify(['Perinatale asfyxie', 'Thompson Score']) && JSON.stringify(sub3th) === JSON.stringify(['Zwangerschap en geboorte', 'Toestand bij verwijzing', 'Advies']) && (await page.locator('#s3 .thompson-table tbody tr').count()) === 9, JSON.stringify({ panelPlace, sub3th }));
   await page.locator('#s3 .asphyxia-criteria').getByRole('checkbox', { name: /Apgarscore op 5 minuten/ }).check();
   check('Perinatale asfyxie: zes criteria direct zichtbaar (geen aparte ja/nee-keuze), aan te vinken', (await page.locator('#s3 fieldset.segmented', { hasText: /perinatale asfyxie/i }).count()) === 0 && (await page.locator('#s3 .asphyxia-criteria input[type=checkbox]').count()) === 6 && (await page.locator('#s3 .asphyxia-criteria input:checked').count()) === 1);
   check('Thompson Score als tabel met ronde keuzerondjes; Therapeutische hypothermie als vierkant vinkje', (await page.locator('#s3 .thompson-table input[type=radio]').count()) === 31 && (await page.locator('#s2 .reason-options .seg').count()) === 0);

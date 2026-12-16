@@ -82,19 +82,16 @@ describe('verslag', () => {
     expect(uri.slice(0, 200)).not.toContain('Tippositie');
   });
 
-  it('toont besluit en transportteam in het verslag', () => {
+  it('toont dienstdoende artsen en transportteam in het verslag', () => {
     const t = sampleTransport(TZ);
     const base = reportToText(buildReport(t, TZ));
-    expect(base).not.toContain('Besluit tot transport');
-    t.referralCondition.decision = { dutyNeonatologist: 'Dr. A', dutyResident: 'B', outcome: 'geen_transport', note: 'Geen bed', adviceUnderstood: 'ja' };
+    expect(base).not.toContain('DD neonatoloog');
+    t.referralCondition.decision = { dutyNeonatologist: 'Dr. A', dutyResident: 'B' };
     t.dispatch.teamDoctor = 'C';
     t.dispatch.nurse1 = 'D';
     const text = reportToText(buildReport(t, TZ));
-    expect(text).toContain('Besluit tot transport: Geen transport');
-    expect(text).toContain('Geen transport omdat');
-    expect(text).toContain('Aanbevelingen begrepen door verwijzer: Ja');
     expect(text).toContain('DD neonatoloog/fellow: Dr. A');
-    expect(text).toContain('Verpleegkundige 1: D');
+    expect(text).toContain('Verpleegkundige: D');
   });
 
   it('toont de Thompsonscore alleen bij therapeutische hypothermie', () => {
